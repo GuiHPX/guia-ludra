@@ -434,7 +434,7 @@ header.top { justify-items: center; text-align: center; }
     </ul>
     <h2 style="font-size:1.2rem;margin-top:10px">Zikel com cores (2º Zikel, ~20%)</h2>
     <figure>
-      <svg viewBox="0 0 360 150" role="img" aria-labelledby="t-zkc">
+      <svg viewBox="0 0 360 160" role="img" aria-labelledby="t-zkc">
         <title id="t-zkc">Zikel durante as cores: o azul fica sempre numa ponta da linha e o vermelho na outra, girando juntos no sentido anti-horário</title>
         <text class="s-muted" x="180" y="11" text-anchor="middle">verde em cima · roxo embaixo · 5 esquerda · 6 direita</text>
         <g transform="translate(6,20)">
@@ -465,11 +465,13 @@ header.top { justify-items: center; text-align: center; }
           <g class="dots-r"><circle cx="13" cy="14" r="3.5"/><circle cx="21" cy="14" r="3.5"/><circle cx="17" cy="21" r="3.5"/></g>
           <circle class="s-acc" cx="66" cy="12" r="9"/><text class="s-big" x="66" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">4º</text>
         </g>
-        <text class="s-text" x="45" y="114" text-anchor="middle">5 ↔ 6</text>
-        <text class="s-text" x="135" y="114" text-anchor="middle">roxo-5 ↔ verde-6</text>
-        <text class="s-text" x="225" y="114" text-anchor="middle">roxo ↔ verde</text>
-        <text class="s-text" x="315" y="114" text-anchor="middle">roxo-6 ↔ verde-5</text>
-        <text class="s-muted" x="180" y="140" text-anchor="middle">cada cor na SUA ponta · as duas giram juntas (anti-horário)</text>
+        <g class="s-text" text-anchor="middle" style="font-weight:500">
+          <text x="45" y="113" style="fill:var(--orb-blue)">azul: 5</text><text x="45" y="127" style="fill:var(--orb-red)">verm.: 6</text>
+          <text x="135" y="113" style="fill:var(--orb-blue)">azul: roxo-5</text><text x="135" y="127" style="fill:var(--orb-red)">verm.: verde-6</text>
+          <text x="225" y="113" style="fill:var(--orb-blue)">azul: roxo</text><text x="225" y="127" style="fill:var(--orb-red)">verm.: verde</text>
+          <text x="315" y="113" style="fill:var(--orb-blue)">azul: roxo-6</text><text x="315" y="127" style="fill:var(--orb-red)">verm.: verde-5</text>
+        </g>
+        <text class="s-muted" x="180" y="152" text-anchor="middle">cada cor na SUA ponta · as duas giram juntas (anti-horário)</text>
       </svg>
       <div class="legend"><span><i class="sw" style="background:var(--orb-blue);border-radius:50%"></i>grupo azul</span><span><i class="sw" style="background:var(--orb-red);border-radius:50%"></i>grupo vermelho</span></div>
     </figure>
