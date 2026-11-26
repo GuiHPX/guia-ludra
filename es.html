@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Guía de Ludra (AION 2): marcas, orbes, Bingo 1 y 2, Zikel, colores y Área de Ure, con dibujos. Por Shacalz, servidor Israphel."><meta property="og:type" content="website"><meta property="og:title" content="Guía de Ludra · AION 2"><meta property="og:description" content="Guía de Ludra (AION 2): marcas, orbes, Bingo 1 y 2, Zikel, colores y Área de Ure, con dibujos. Por Shacalz, servidor Israphel."><meta property="og:image" content="https://guihpx.github.io/guia-ludra/preview-es.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eaa53e"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.lang{font:500 .8rem/1 "IBM Plex Mono",ui-monospace,Consolas,monospace;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.lang:hover{color:var(--fg);border-color:var(--accent)}</style></head><body><title>Guía de Ludra</title>
+<!doctype html><html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Gu&iacute;a de Ludra (AION 2): marcas, orbes, Bingo 1 y 2, Zikel, colores y &Aacute;rea de Ure, con dibujos. Por Shacalz, servidor Israphel."><meta property="og:type" content="website"><meta property="og:title" content="Gu&iacute;a de Ludra &middot; AION 2"><meta property="og:description" content="Gu&iacute;a de Ludra (AION 2): marcas, orbes, Bingo 1 y 2, Zikel, colores y &Aacute;rea de Ure, con dibujos. Por Shacalz, servidor Israphel."><meta property="og:image" content="https://guihpx.github.io/guia-ludra/preview-es.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eaa53e"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.lang{font:500 .8rem/1 "IBM Plex Mono",ui-monospace,Consolas,monospace;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.lang:hover{color:var(--fg);border-color:var(--accent)}</style></head><body><title>Guía de Ludra</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -105,13 +105,15 @@ figure svg { width: 100%; max-width: 460px; height: auto; margin: 0 auto; displa
 .s-cr { fill: none; stroke: var(--orb-red); stroke-width: 2.5; }
 .s-cbf { fill: var(--orb-blue); opacity: .15; }
 .s-crf { fill: var(--orb-red); opacity: .15; }
+.dots-b circle { fill: var(--orb-blue); stroke: var(--bg); stroke-width: 1; }
+.dots-r circle { fill: var(--orb-red); stroke: var(--bg); stroke-width: 1; }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 
 <div class="wrap">
   <header class="top">
-    <h1>Ludra</h1><a class="lang" href="./">Ver em português</a>
+    <h1>Ludra</h1><a class="lang" href="./">Ver em portugu&ecirc;s</a>
     <div class="sign">
       <svg class="sign-wings" viewBox="0 0 320 70" aria-hidden="true">
         <g class="wing">
@@ -422,6 +424,54 @@ figure svg { width: 100%; max-width: 460px; height: auto; margin: 0 auto; displa
       <li>En el dibujo, <b>1º a 4º es el orden</b> y la flecha muestra <b>por qué lado entra el láser</b>. No son los números del Bingo.</li>
       <li>Justo después del Zikel caen <b>orbes con anillos dobles</b>: el tanque vuelve al frente de Ludra.</li>
     </ul>
+    <h2 style="font-size:1.2rem;margin-top:10px">Zikel con colores (2º Zikel, ~20%)</h2>
+    <figure>
+      <svg viewBox="0 0 360 150" role="img" aria-labelledby="t-zkc">
+        <title id="t-zkc">Zikel durante los colores: el azul siempre en una punta de la línea y el rojo en la otra, girando juntos en sentido antihorario</title>
+        <text class="s-muted" x="180" y="11" text-anchor="middle">verde arriba · morado abajo · 5 izquierda · 6 derecha</text>
+        <g transform="translate(6,20)">
+          <rect class="s-arena" width="78" height="78" rx="6"/>
+          <rect class="s-zone-r" x="0" y="30" width="78" height="18" style="opacity:.55"/>
+          <g class="dots-b"><circle cx="9" cy="36" r="3.5"/><circle cx="17" cy="36" r="3.5"/><circle cx="13" cy="43" r="3.5"/></g>
+          <g class="dots-r"><circle cx="61" cy="36" r="3.5"/><circle cx="69" cy="36" r="3.5"/><circle cx="65" cy="43" r="3.5"/></g>
+          <circle class="s-acc" cx="12" cy="12" r="9"/><text class="s-big" x="12" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">1º</text>
+        </g>
+        <g transform="translate(96,20)">
+          <rect class="s-arena" width="78" height="78" rx="6"/>
+          <path d="M0 64 L64 0 L78 0 L78 14 L14 78 L0 78 Z" class="s-zone-r" style="opacity:.55"/>
+          <g class="dots-b"><circle cx="13" cy="58" r="3.5"/><circle cx="21" cy="58" r="3.5"/><circle cx="17" cy="65" r="3.5"/></g>
+          <g class="dots-r"><circle cx="57" cy="14" r="3.5"/><circle cx="65" cy="14" r="3.5"/><circle cx="61" cy="21" r="3.5"/></g>
+          <circle class="s-acc" cx="12" cy="12" r="9"/><text class="s-big" x="12" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">2º</text>
+        </g>
+        <g transform="translate(186,20)">
+          <rect class="s-arena" width="78" height="78" rx="6"/>
+          <rect class="s-zone-r" x="30" y="0" width="18" height="78" style="opacity:.55"/>
+          <g class="dots-b"><circle cx="35" cy="63" r="3.5"/><circle cx="43" cy="63" r="3.5"/><circle cx="39" cy="70" r="3.5"/></g>
+          <g class="dots-r"><circle cx="35" cy="9" r="3.5"/><circle cx="43" cy="9" r="3.5"/><circle cx="39" cy="16" r="3.5"/></g>
+          <circle class="s-acc" cx="12" cy="12" r="9"/><text class="s-big" x="12" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">3º</text>
+        </g>
+        <g transform="translate(276,20)">
+          <rect class="s-arena" width="78" height="78" rx="6"/>
+          <path d="M0 0 L14 0 L78 64 L78 78 L64 78 L0 14 Z" class="s-zone-r" style="opacity:.55"/>
+          <g class="dots-b"><circle cx="57" cy="58" r="3.5"/><circle cx="65" cy="58" r="3.5"/><circle cx="61" cy="65" r="3.5"/></g>
+          <g class="dots-r"><circle cx="13" cy="14" r="3.5"/><circle cx="21" cy="14" r="3.5"/><circle cx="17" cy="21" r="3.5"/></g>
+          <circle class="s-acc" cx="66" cy="12" r="9"/><text class="s-big" x="66" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">4º</text>
+        </g>
+        <text class="s-text" x="45" y="114" text-anchor="middle">5 ↔ 6</text>
+        <text class="s-text" x="135" y="114" text-anchor="middle">morado-5 ↔ verde-6</text>
+        <text class="s-text" x="225" y="114" text-anchor="middle">morado ↔ verde</text>
+        <text class="s-text" x="315" y="114" text-anchor="middle">morado-6 ↔ verde-5</text>
+        <text class="s-muted" x="180" y="140" text-anchor="middle">cada color en SU punta · los dos giran juntos (antihorario)</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:var(--orb-blue);border-radius:50%"></i>grupo azul</span><span><i class="sw" style="background:var(--orb-red);border-radius:50%"></i>grupo rojo</span></div>
+    </figure>
+    <ul class="short">
+      <li><b>El azul siempre en una punta de la línea, el rojo en la otra.</b> Nunca vayan al centro: ahí se juntan los colores.</li>
+      <li>Empieza con el azul en el <b>5</b> y el rojo en el <b>6</b>. En cada golpe, los dos grupos <b>giran juntos</b>, en sentido contrario al reloj.</li>
+      <li><b>3º (por el centro):</b> azul en la punta del <b>morado</b>, rojo en la punta del <b>verde</b>.</li>
+      <li><b>4º:</b> el azul termina en la esquina morado-6 y el rojo en la esquina verde-5. Están lejos uno del otro, así que no pasa nada.</li>
+      <li><b>Después:</b> vuelvan a su lado por el borde. El azul va por el borde del morado y el rojo por el del verde, sin cruzarse.</li>
+    </ul>
   </section>
 
   <!-- COLORES -->
@@ -445,6 +495,7 @@ figure svg { width: 100%; max-width: 460px; height: auto; margin: 0 auto; displa
     <ul class="short">
       <li>Quédate en tu lado <b>hasta el final</b>, aunque Ludra cambie de lugar.</li>
       <li><b>Azul = lado del 5</b> (izquierda) · <b>rojo = lado del 6</b> (derecha).</li>
+      <li>Si viene el <b>Zikel durante los colores</b>, sigue el dibujo <a href="#zikel">Zikel con colores</a>.</li>
     </ul>
   </section>
 
