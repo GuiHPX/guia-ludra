@@ -1,0 +1,589 @@
+<!doctype html><html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Guía de Ludra (AION 2): marcas, orbes, Bingo 1 y 2, Zikel, colores y Área de Ure, con dibujos. Por Shacalz, servidor Israphel."><meta property="og:type" content="website"><meta property="og:title" content="Guía de Ludra · AION 2"><meta property="og:description" content="Guía de Ludra (AION 2): marcas, orbes, Bingo 1 y 2, Zikel, colores y Área de Ure, con dibujos. Por Shacalz, servidor Israphel."><meta property="og:image" content="https://guihpx.github.io/guia-ludra/preview-es.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eaa53e"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.lang{font:500 .8rem/1 "IBM Plex Mono",ui-monospace,Consolas,monospace;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.lang:hover{color:var(--fg);border-color:var(--accent)}</style></head><body><title>Guía de Ludra</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: una columna; cada sección = 1 diagrama grande + pocas líneas cortas debajo; pestañas fijas arriba */
+:root {
+  --bg: #12151b; --surface: #1a1f28; --line: #2d3542; --fg: #e8e4dc; --muted: #9ba4b0;
+  --accent: #eaa53e;
+  --orb-blue: #4ea7ff; --orb-red: #ff5d50;
+  --p1: #3cc8b5; --p2: #ff8cc6; --heal: #84d66e; --mk-back: #a873ff;
+  --tile: #222935; --tile-line: #3a4452;
+  --f-display: "Oxanium", "Segoe UI", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #eef1f5; --surface: #ffffff; --line: #d2d9e1; --fg: #1a1e26; --muted: #586270;
+  --accent: #a8620a; --orb-blue: #1d6ed4; --orb-red: #d0382c;
+  --p1: #0c8a7b; --p2: #c2347f; --heal: #3a8a29; --mk-back: #7339d1; --tile: #e3e8ee; --tile-line: #c3ccd6; color-scheme: light; } }
+:root[data-theme="light"] {
+  --bg: #eef1f5; --surface: #ffffff; --line: #d2d9e1; --fg: #1a1e26; --muted: #586270;
+  --accent: #a8620a; --orb-blue: #1d6ed4; --orb-red: #d0382c;
+  --p1: #0c8a7b; --p2: #c2347f; --heal: #3a8a29; --mk-back: #7339d1; --tile: #e3e8ee; --tile-line: #c3ccd6; color-scheme: light; }
+
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 56px; }
+h1, h2 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.2rem); }
+h2 { font-size: 1.5rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+.eyebrow { font: 500 .74rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+
+header.top { padding-block: 36px 18px; display: grid; gap: 12px; justify-items: center; text-align: center; }
+
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+nav.tabs a { display: inline-block; font: 500 .82rem/1 var(--f-mono); color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 5px; margin-right: 4px; }
+nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--fg); background: var(--surface); outline: none; }
+
+section { padding-top: 40px; display: grid; gap: 14px; scroll-margin-top: 56px; }
+section > header { display: grid; gap: 5px; border-top: 2px solid var(--line); padding-top: 16px; }
+ul.short { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; }
+ul.short li::marker { color: var(--accent); }
+.call { font-family: var(--f-mono); font-size: .86rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
+figure svg { width: 100%; max-width: 460px; height: auto; margin: 0 auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; justify-content: center; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.ilu { font-size: .78rem; color: var(--muted); text-align: center; }
+
+.seq { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .88rem; }
+.chip i { font-style: normal; font: 500 .72rem/1 var(--f-mono); color: var(--bg); background: var(--accent); border-radius: 999px; width: 20px; height: 20px; display: inline-grid; place-items: center; }
+.arrow { color: var(--muted); font-family: var(--f-mono); }
+
+.react { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 540px) { .react { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 12px; display: grid; gap: 3px; text-align: center; align-content: start; min-width: 0; }
+.rc svg { width: 100%; height: auto; display: block; margin-bottom: 6px; }
+.rc b { font-family: var(--f-display); font-size: 1.02rem; }
+.rc span { font-size: .84rem; color: var(--muted); line-height: 1.35; }
+.s-aoe { fill: var(--orb-red); fill-opacity: .16; stroke: var(--orb-red); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.s-aoe-sq { fill: var(--orb-red); fill-opacity: .2; stroke: var(--orb-red); stroke-width: 1.5; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.check { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .9rem; display: block; }
+.check > b:first-child { display: block; margin-bottom: 2px; font-family: var(--f-display); }
+
+.bar { position: relative; height: 32px; border-radius: 6px; background: var(--tile); border: 1px solid var(--line); overflow: hidden; }
+.seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font: 500 .7rem/1.1 var(--f-mono); color: var(--bg); text-align: center; padding: 0 4px; }
+
+.sign { padding-block: 4px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; background: radial-gradient(60% 80% at 50% 40%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); width: 100%; }
+.sign-wings { width: min(300px, 80%); height: auto; }
+.sign-wings .wing path { fill: var(--accent); }
+.sign-wings .gem { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.sign-pre { font: 500 .72rem/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.sign-name { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.4rem, 9vw, 3.4rem); line-height: 1.05; letter-spacing: .06em; color: var(--accent); background: linear-gradient(180deg, var(--accent) 30%, color-mix(in srgb, var(--accent) 55%, var(--orb-red))); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--accent) 35%, transparent)); }
+.sign-server { display: inline-flex; align-items: center; gap: 10px; font: 500 .82rem/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--fg); }
+.sign-server i { width: 28px; height: 1px; background: var(--accent); display: inline-block; }
+
+/* SVG */
+.s-arena { fill: var(--tile); stroke: var(--tile-line); stroke-width: 2; }
+.s-line { stroke: var(--tile-line); fill: none; }
+.s-text { fill: var(--fg); font-family: var(--f-mono); font-size: 11px; }
+.s-muted { fill: var(--muted); font-family: var(--f-mono); font-size: 10px; }
+.s-big { fill: var(--fg); font-family: var(--f-display); font-size: 13px; font-weight: 700; }
+.s-boss { fill: color-mix(in srgb, var(--accent) 35%, var(--surface)); stroke: var(--accent); stroke-width: 2; }
+.s-blue { fill: var(--orb-blue); }
+.s-red { fill: var(--orb-red); }
+.s-glow-b { fill: var(--orb-blue); opacity: .22; }
+.s-glow-r { fill: var(--orb-red); opacity: .25; }
+.s-tank { fill: var(--surface); stroke: var(--fg); stroke-width: 2; }
+.s-dps { fill: var(--fg); }
+.s-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .7; }
+.s-acc { fill: var(--accent); }
+.s-accline { stroke: var(--accent); fill: none; stroke-width: 2.5; }
+.s-zone-b { fill: var(--orb-blue); opacity: .18; }
+.s-zone-r { fill: var(--orb-red); opacity: .18; }
+.s-tile { fill: var(--tile); stroke: var(--tile-line); stroke-width: 1; }
+.s-cb { fill: none; stroke: var(--orb-blue); stroke-width: 2.5; }
+.s-cr { fill: none; stroke: var(--orb-red); stroke-width: 2.5; }
+.s-cbf { fill: var(--orb-blue); opacity: .15; }
+.s-crf { fill: var(--orb-red); opacity: .15; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Ludra</h1><a class="lang" href="./">Ver em português</a>
+    <div class="sign">
+      <svg class="sign-wings" viewBox="0 0 320 70" aria-hidden="true">
+        <g class="wing">
+          <path d="M148 40 C118 14, 78 8, 14 14 C56 24, 100 32, 148 40 Z" style="opacity:.95"/>
+          <path d="M148 45 C116 30, 82 28, 30 34 C68 40, 106 44, 148 45 Z" style="opacity:.7"/>
+          <path d="M148 50 C120 44, 92 46, 50 54 C84 56, 114 55, 148 50 Z" style="opacity:.45"/>
+        </g>
+        <g class="wing" transform="translate(320,0) scale(-1,1)">
+          <path d="M148 40 C118 14, 78 8, 14 14 C56 24, 100 32, 148 40 Z" style="opacity:.95"/>
+          <path d="M148 45 C116 30, 82 28, 30 34 C68 40, 106 44, 148 45 Z" style="opacity:.7"/>
+          <path d="M148 50 C120 44, 92 46, 50 54 C84 56, 114 55, 148 50 Z" style="opacity:.45"/>
+        </g>
+        <path class="gem" d="M160 22 l11 20 l-11 20 l-11 -20 z"/>
+      </svg>
+      <span class="sign-pre">guía hecha por</span>
+      <span class="sign-name">Shacalz</span>
+      <span class="sign-server"><i></i>Servidor Israphel<i></i></span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#marcas">Marcas</a><a href="#antes">Antes</a><a href="#orbes">Orbes</a><a href="#fase1">Fase 1</a><a href="#bingo1">Bingo 1</a><a href="#fase2">Fase 2</a><a href="#zikel">Zikel</a><a href="#colores">Colores</a><a href="#bingo2">Bingo 2</a><a href="#ure">Ure</a>
+  </nav>
+
+  <!-- MARCAS -->
+  <section id="marcas">
+    <header><span class="eyebrow">El líder las pone antes del pull</span><h2>Marcas y direcciones</h2></header>
+    <figure>
+      <svg viewBox="0 0 340 316" role="img" aria-labelledby="t-mk">
+        <title id="t-mk">Verde al frente, donde aparece Ludra; morado atrás; 5 a la izquierda; 6 a la derecha; 1 a 4 en las casillas del centro</title>
+        <rect class="s-arena" x="34" y="44" width="272" height="226" rx="10"/>
+        <ellipse class="s-boss" cx="170" cy="70" rx="40" ry="14"/>
+        <text class="s-text" x="170" y="74" text-anchor="middle">Ludra</text>
+        <path d="M170 18 l12 14 l-12 14 l-12 -14 z" style="fill:var(--heal)"/>
+        <text class="s-big" x="192" y="36">VERDE = FRENTE</text>
+        <g id="mk-grid"></g>
+        <text class="s-big" x="12" y="157" text-anchor="middle" transform="rotate(-90 12 157)">5 = IZQUIERDA</text>
+        <text class="s-big" x="328" y="157" text-anchor="middle" transform="rotate(90 328 157)">6 = DERECHA</text>
+        <circle class="s-acc" cx="34" cy="157" r="12"/><text class="s-big" x="34" y="162" text-anchor="middle" style="fill:var(--bg)">5</text>
+        <circle class="s-acc" cx="306" cy="157" r="12"/><text class="s-big" x="306" y="162" text-anchor="middle" style="fill:var(--bg)">6</text>
+        <path d="M170 258 l12 14 l-12 14 l-12 -14 z" style="fill:var(--mk-back)"/>
+        <text class="s-big" x="170" y="306" text-anchor="middle">MORADO = ATRÁS</text>
+        <circle class="s-dps" cx="170" cy="238" r="6"/>
+        <path class="s-accline" d="M170 230 v-10 M164 225 l6 -7 l6 7"/>
+        <text class="s-muted" x="186" y="242">tú mirando al verde</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:var(--heal)"></i>verde = frente</span><span><i class="sw" style="background:var(--mk-back)"></i>morado = atrás</span><span><i class="sw" style="background:var(--accent);border-radius:50%"></i>5 izquierda · 6 derecha</span><span><i class="sw" style="border:2px solid var(--accent)"></i>1 a 4 = Bingo</span></div>
+    </figure>
+    <div class="checks">
+      <div class="check"><b>Frente</b>Marca verde</div>
+      <div class="check"><b>Atrás</b>Marca morada</div>
+      <div class="check"><b>Izquierda</b>Marca 5</div>
+      <div class="check"><b>Derecha</b>Marca 6</div>
+    </div>
+    <ul class="short">
+      <li><b>Verde:</b> en el borde de la arena, del lado donde Ludra aterriza al inicio de la fase 2. En el 1er intento miren el lado; después siempre es el mismo.</li>
+      <li><b>Morado</b> en el borde opuesto al verde. <b>5</b> en el borde izquierdo y <b>6</b> en el derecho, mirando al verde.</li>
+      <li><b>1 a 4:</b> las 4 casillas del centro del tablero, en la fila justo detrás de la línea central (mira el <a href="#bingo1">Bingo 1</a>).</li>
+      <li><b>Llamadas por las marcas:</b> nunca "mi izquierda". ¿Giraste la cámara? Mira qué marca está cerca de ti.</li>
+      <li>Ejemplos: <span class="call">BINGO verde-5</span> (frente-izquierda) <span class="call">láser viene del morado</span></li>
+    </ul>
+  </section>
+
+  <!-- ANTES -->
+  <section id="antes">
+    <header><span class="eyebrow">Acordar antes del pull</span><h2>Antes de empezar</h2></header>
+    <div class="checks">
+      <div class="check"><b>Cámara</b>Zoom todo hacia afuera</div>
+      <div class="check"><b>Tanque</b>Lado opuesto a la raid</div>
+      <div class="check"><b>Orbe rojo</b>1 dueño + 1 suplente</div>
+      <div class="check"><b>Marcas</b>Verde, morado, 5, 6 en los bordes + 1 a 4 en el centro</div>
+      <div class="check"><b>Bingo</b>Cada uno con grupo y nº: <span class="call">G1 nº 2</span></div>
+      <div class="check"><b>Colores</b>Lado del azul y del rojo</div>
+      <div class="check"><b>Tornados</b>Los ranged los llevan</div>
+      <div class="check"><b>Bingo 2</b>4 jugadores del borde</div>
+    </div>
+  </section>
+
+  <!-- ORBES -->
+  <section id="orbes">
+    <header><span class="eyebrow">Orbe en el suelo = daño a toda la raid</span><h2>Orbes que caen</h2></header>
+    <figure>
+      <svg viewBox="0 0 360 330" role="img" aria-labelledby="t-orbs">
+        <title id="t-orbs">Ludra en el centro, orbe rojo frente a la cabeza con el tanque, cuatro orbes azules alrededor</title>
+        <circle class="s-arena" cx="180" cy="168" r="150"/>
+        <text class="s-muted" x="180" y="12" text-anchor="middle">posiciones respecto a Ludra</text>
+        <path class="s-boss" d="M180 90 L250 130 L212 146 Z"/>
+        <path class="s-boss" d="M180 90 L110 130 L148 146 Z"/>
+        <ellipse class="s-boss" cx="180" cy="138" rx="30" ry="48"/>
+        <path class="s-boss" d="M172 90 Q180 56 188 90 Z"/>
+        <circle class="s-boss" cx="180" cy="194" r="15"/>
+        <text class="s-big" x="180" y="143" text-anchor="middle">LUDRA</text>
+        <text class="s-muted" x="180" y="48" text-anchor="middle">cola ✕</text>
+        <circle class="s-dps" cx="140" cy="66" r="5"/><circle class="s-dps" cx="155" cy="54" r="5"/><circle class="s-dps" cx="205" cy="54" r="5"/><circle class="s-dps" cx="220" cy="66" r="5"/>
+        <text class="s-text" x="236" y="62">DPS</text>
+        <circle class="s-glow-r" cx="180" cy="234" r="18"/><circle class="s-red" cx="180" cy="234" r="9"/>
+        <rect class="s-tank" x="169" y="260" width="22" height="22" rx="4"/>
+        <text class="s-big" x="180" y="276" text-anchor="middle">T</text>
+        <text class="s-text" x="202" y="238">rojo = tanque</text>
+        <text class="s-text" x="202" y="251">con bloqueo</text>
+        <circle class="s-glow-b" cx="78" cy="116" r="16"/><circle class="s-blue" cx="78" cy="116" r="8"/>
+        <circle class="s-glow-b" cx="282" cy="116" r="16"/><circle class="s-blue" cx="282" cy="116" r="8"/>
+        <circle class="s-glow-b" cx="86" cy="246" r="16"/><circle class="s-blue" cx="86" cy="246" r="8"/>
+        <circle class="s-glow-b" cx="274" cy="246" r="16"/><circle class="s-blue" cx="274" cy="246" r="8"/>
+        <text class="s-text" x="78" y="144" text-anchor="middle">azul</text>
+        <text class="s-text" x="282" y="144" text-anchor="middle">azul</text>
+        <text class="s-text" x="86" y="274" text-anchor="middle">azul</text>
+        <text class="s-text" x="274" y="274" text-anchor="middle">azul</text>
+      </svg>
+      <p class="ilu">Azules: posiciones ilustrativas. Caen siempre en los mismos puntos.</p>
+    </figure>
+    <ul class="short">
+      <li><b>Azul:</b> cualquiera lo agarra saltando sobre él. Una persona por orbe.</li>
+      <li><b>Rojo:</b> siempre frente a la cabeza. Solo se agarra <b>con bloqueo, esquiva o invencibilidad</b>; sin eso, muere la raid.</li>
+      <li><b>Fase 2:</b> saltar el 1er anillo → bloquear en el aire y agarrar el rojo → cancelar → saltar el 2º anillo. El Templario necesita Bloqueo nivel 10+.</li>
+    </ul>
+  </section>
+
+  <!-- FASE 1 -->
+  <section id="fase1">
+    <header><span class="eyebrow">Del 100% hasta el Bingo 1</span><h2>Fase 1</h2></header>
+    <div class="seq" aria-label="Secuencia de la fase 1">
+      <span class="chip"><i>1</i>Cola al tanque</span><span class="arrow">→</span>
+      <span class="chip"><i>2</i>Golpe + aliento</span><span class="arrow">→</span>
+      <span class="chip"><i>3</i>Golpe doble + 2 anillos</span><span class="arrow">→</span>
+      <span class="chip"><i>4</i>Vuela: orbes</span><span class="arrow">→</span>
+      <span class="chip"><i>5</i>Tornados + orbes</span><span class="arrow">→</span>
+      <span class="chip"><i>6</i>Ojo</span><span class="arrow">→</span>
+      <span class="chip"><i>7</i>Golpe doble</span><span class="arrow">→</span>
+      <span class="chip"><i>8</i>Arena entera: salir</span><span class="arrow">→</span>
+      <span class="chip"><i>9</i>Tornados + áreas en +</span><span class="arrow">→</span>
+      <span class="chip"><i>10</i>Bingo 1</span>
+    </div>
+    <div class="react">
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="El jugador con el ojo encima corre lejos del grupo antes de que caiga el área">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle class="s-dps" cx="30" cy="50" r="5"/><circle class="s-dps" cx="44" cy="42" r="5"/><circle class="s-dps" cx="40" cy="62" r="5"/><circle class="s-dps" cx="26" cy="68" r="5"/>
+          <path class="s-accline" d="M58 56 H94 M86 48 l9 8 l-9 8"/>
+          <circle class="s-aoe" cx="120" cy="62" r="24"/>
+          <circle class="s-dps" cx="120" cy="62" r="6"/>
+          <ellipse cx="120" cy="26" rx="12" ry="7" style="fill:none;stroke:var(--accent);stroke-width:2.2"/><circle cx="120" cy="26" r="3.5" class="s-acc"/>
+        </svg>
+        <b>Ojo</b><span>Quien tiene el ojo se aleja del grupo</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Melee pegados a Ludra; un ranged lleva el tornado lejos">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <ellipse class="s-boss" cx="54" cy="30" rx="30" ry="13"/>
+          <circle class="s-dps" cx="36" cy="52" r="5"/><circle class="s-dps" cx="54" cy="55" r="5"/><circle class="s-dps" cx="72" cy="52" r="5"/>
+          <g style="fill:none;stroke:var(--muted);stroke-width:2.2">
+            <ellipse cx="96" cy="66" rx="15" ry="4.5"/><ellipse cx="98" cy="76" rx="10" ry="3.5"/><ellipse cx="100" cy="85" rx="6" ry="2.5"/><path d="M100 88 v8"/>
+          </g>
+          <path d="M114 74 Q128 70 136 60" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3"/>
+          <circle class="s-dps" cx="138" cy="54" r="5"/>
+          <path class="s-accline" d="M140 46 l8 -14 M142 32 l6 -1 l1 6"/>
+        </svg>
+        <b>Tornado</b><span>Melee pegados a Ludra · ranged los llevan</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Anillos saliendo de Ludra; salta cada anillo">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle class="s-ring" cx="56" cy="58" r="22"/><circle class="s-ring" cx="56" cy="58" r="42"/>
+          <ellipse class="s-boss" cx="56" cy="58" rx="13" ry="8"/>
+          <path class="s-accline" d="M92 76 Q106 30 122 70 M116 64 l6 7 l3 -9"/>
+          <circle class="s-dps" cx="126" cy="76" r="5"/>
+        </svg>
+        <b>Anillos</b><span>Salta · recibir 2 seguidos mata</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Toda la arena se pone roja; corre fuera del área marcada">
+          <rect x="4" y="4" width="152" height="102" rx="8" style="fill:var(--tile);stroke:var(--heal);stroke-width:2;stroke-dasharray:5 4"/>
+          <rect class="s-aoe-sq" x="28" y="22" width="104" height="66" rx="6"/>
+          <circle class="s-dps" cx="66" cy="56" r="5"/><circle class="s-dps" cx="96" cy="50" r="5"/>
+          <path class="s-accline" d="M60 56 H22 M30 48 l-9 8 l9 8"/>
+          <path class="s-accline" d="M102 50 H140 M132 42 l9 8 l-9 8"/>
+          <text class="s-muted" x="80" y="100" text-anchor="middle">seguro afuera</text>
+        </svg>
+        <b>Arena entera</b><span>Corre fuera del área</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Ludra levanta la mano y golpea dos veces; esquiva o bloquea">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <ellipse class="s-boss" cx="50" cy="56" rx="26" ry="14"/>
+          <path class="s-accline" d="M58 42 l8 -22 M60 26 l6 -7 l5 8"/>
+          <circle class="s-aoe" cx="112" cy="62" r="18"/><circle class="s-aoe" cx="112" cy="62" r="10"/>
+          <circle class="s-dps" cx="112" cy="62" r="5"/>
+          <text class="s-big" x="138" y="40" text-anchor="middle" style="fill:var(--orb-red)">2×</text>
+        </svg>
+        <b>Mano levantada</b><span>Golpe doble · esquiva o bloquea</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Área peligrosa detrás de la cola de Ludra">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <path class="s-aoe-sq" d="M92 55 L152 22 L152 88 Z"/>
+          <ellipse class="s-boss" cx="56" cy="55" rx="30" ry="14"/>
+          <circle class="s-boss" cx="22" cy="55" r="9"/>
+          <path class="s-boss" d="M84 52 Q100 48 112 55 Q100 62 84 58 Z"/>
+          <circle class="s-dps" cx="128" cy="55" r="5"/>
+          <path d="M120 47 l16 16 M136 47 l-16 16" style="stroke:var(--orb-red);stroke-width:2.5"/>
+        </svg>
+        <b>Cola</b><span>Nunca te quedes atrás · quita ~80% de vida</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BINGO 1 -->
+  <section id="bingo1">
+    <header><span class="eyebrow">~50% · tablero 6×6</span><h2>Bingo 1</h2></header>
+    <figure>
+      <svg id="g-bingo1" viewBox="0 0 356 356" role="img" aria-labelledby="t-b1"><title id="t-b1">Tablero 6 por 6: el Grupo 1 va hacia el morado, el Grupo 2 hacia el verde, los curanderos por las columnas de los bordes</title></svg>
+      <div class="legend"><span><i class="sw" style="background:var(--p1)"></i>Grupo 1 → morado</span><span><i class="sw" style="background:var(--p2)"></i>Grupo 2 → verde</span><span><i class="sw" style="background:var(--heal)"></i>Curanderos: lados 5 y 6</span><span><i class="sw" style="border:2px solid var(--accent)"></i>casillas 1 a 4</span></div>
+    </figure>
+    <div class="checks">
+      <div class="check"><b style="color:var(--p1)">Grupo 1</b>Empieza en los números 1 a 4 y avanza hacia el <b>morado</b></div>
+      <div class="check"><b style="color:var(--p2)">Grupo 2</b>Empieza justo delante de los números y avanza hacia el <b>verde</b></div>
+      <div class="check"><b style="color:var(--heal)">Curandero 1</b>Columna del <b>5</b>: empieza en la esquina verde-5 y baja hasta el morado</div>
+      <div class="check"><b style="color:var(--heal)">Curandero 2</b>Columna del <b>6</b>: empieza en la esquina morado-6 y sube hasta el verde</div>
+    </div>
+    <ul class="short">
+      <li>El número de cada uno (1 a 4) es la misma columna en los dos grupos: el <b>1 queda del lado del 5</b> y el <b>4 del lado del 6</b>.</li>
+      <li><b>Solo 1 casilla es segura.</b> Aparece cuando el rayo de alguien cae encima de ella.</li>
+      <li>Muévete hasta que el rayo <b>se fije</b> y pasa a la siguiente casilla. <b>No pises casillas ya golpeadas.</b></li>
+      <li>¿La encontraste? Grita: <span class="call">BINGO verde-5</span> (frente-izquierda). Agarren los orbes y entren.</li>
+      <li>Cerca del final viene un <b>aliento en diagonal</b>: puedes salir del tablero para esquivarlo.</li>
+      <li>Después queda <b>aturdido ~10 s</b>: suelten todo.</li>
+    </ul>
+  </section>
+
+  <!-- FASE 2 -->
+  <section id="fase2">
+    <header><span class="eyebrow">Ludra aterriza en la marca verde · salir de la arena mata</span><h2>Fase 2</h2></header>
+    <div class="seq" aria-label="Secuencia de la fase 2">
+      <span class="chip"><i>1</i>Anillos dobles</span><span class="arrow">→</span>
+      <span class="chip"><i>2</i>Aliento lateral</span><span class="arrow">→</span>
+      <span class="chip"><i>3</i>Áreas 2× a los pies</span><span class="arrow">→</span>
+      <span class="chip"><i>4</i>Tornados / pizza</span><span class="arrow">→</span>
+      <span class="chip"><i>5</i>Zikel ~70%</span><span class="arrow">→</span>
+      <span class="chip"><i>6</i>Orbes + anillos</span><span class="arrow">→</span>
+      <span class="chip"><i>7</i>Colores</span><span class="arrow">→</span>
+      <span class="chip"><i>8</i>Bingo 2</span><span class="arrow">→</span>
+      <span class="chip"><i>9</i>Área de Ure</span>
+    </div>
+    <ul class="short">
+      <li><b>Anillos dobles:</b> dos saltos seguidos.</li>
+      <li><b>Pizza:</b> porción segura y luego el lado opuesto (se puede bloquear).</li>
+      <li><b>Áreas a los pies que golpean 2×:</b> sepárense.</li>
+      <li><b>Aliento de lado a lado:</b> corre al lado opuesto.</li>
+    </ul>
+  </section>
+
+  <!-- ZIKEL -->
+  <section id="zikel">
+    <header><span class="eyebrow">~70% · Ludra vuela</span><h2>Zikel</h2></header>
+    <figure>
+      <svg viewBox="0 0 300 300" role="img" aria-labelledby="t-zk">
+        <title id="t-zk">Láseres del Zikel: 1º desde atrás, 2º desde la izquierda, 3º desde la derecha, 4º desde el frente</title>
+        <rect class="s-arena" x="40" y="40" width="220" height="220" rx="10"/>
+        <ellipse class="s-boss" cx="150" cy="58" rx="34" ry="14"/>
+        <text class="s-text" x="150" y="62" text-anchor="middle">Ludra</text>
+        <path class="s-accline" d="M150 290 v-52 M142 246 l8 -10 l8 10"/>
+        <circle class="s-acc" cx="150" cy="284" r="11"/><text class="s-big" x="150" y="289" text-anchor="middle" style="fill:var(--bg);font-size:11px">1º</text>
+        <path class="s-accline" d="M10 150 h52 M54 142 l10 8 l-10 8"/>
+        <circle class="s-acc" cx="16" cy="150" r="11"/><text class="s-big" x="16" y="155" text-anchor="middle" style="fill:var(--bg);font-size:11px">2º</text>
+        <path class="s-accline" d="M290 150 h-52 M246 142 l-10 8 l10 8"/>
+        <circle class="s-acc" cx="284" cy="150" r="11"/><text class="s-big" x="284" y="155" text-anchor="middle" style="fill:var(--bg);font-size:11px">3º</text>
+        <path class="s-accline" d="M150 10 v26"/>
+        <circle class="s-acc" cx="150" cy="16" r="11"/><text class="s-big" x="150" y="21" text-anchor="middle" style="fill:var(--bg);font-size:11px">4º</text>
+        <text class="s-text" x="166" y="288">morado</text>
+        <text class="s-text" x="16" y="178" text-anchor="middle">5</text>
+        <text class="s-text" x="284" y="178" text-anchor="middle">6</text>
+        <text class="s-text" x="166" y="20">verde</text>
+        <text class="s-big" x="150" y="150" text-anchor="middle">LÁSERES</text>
+        <text class="s-muted" x="150" y="168" text-anchor="middle">atrás → izquierda → derecha → frente</text>
+      </svg>
+      <svg viewBox="0 0 360 132" role="img" aria-labelledby="t-zk2">
+        <title id="t-zk2">Golpes del Zikel en orden: horizontal, diagonal, por el centro, diagonal</title>
+        <g transform="translate(6,6)">
+          <rect class="s-arena" width="78" height="78" rx="6"/>
+          <rect class="s-zone-r" x="0" y="30" width="78" height="18" style="opacity:.55"/>
+          <circle class="s-acc" cx="12" cy="12" r="9"/><text class="s-big" x="12" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">1º</text>
+          <text class="s-text" x="39" y="100" text-anchor="middle">horizontal</text>
+        </g>
+        <g transform="translate(96,6)">
+          <rect class="s-arena" width="78" height="78" rx="6"/>
+          <path d="M0 64 L64 0 L78 0 L78 14 L14 78 L0 78 Z" class="s-zone-r" style="opacity:.55"/>
+          <circle class="s-acc" cx="12" cy="12" r="9"/><text class="s-big" x="12" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">2º</text>
+          <text class="s-text" x="39" y="100" text-anchor="middle">diagonal</text>
+        </g>
+        <g transform="translate(186,6)">
+          <rect class="s-arena" width="78" height="78" rx="6"/>
+          <rect class="s-zone-r" x="30" y="0" width="18" height="78" style="opacity:.55"/>
+          <circle class="s-acc" cx="12" cy="12" r="9"/><text class="s-big" x="12" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">3º</text>
+          <text class="s-text" x="39" y="100" text-anchor="middle">por el centro</text>
+        </g>
+        <g transform="translate(276,6)">
+          <rect class="s-arena" width="78" height="78" rx="6"/>
+          <path d="M0 0 L14 0 L78 64 L78 78 L64 78 L0 14 Z" class="s-zone-r" style="opacity:.55"/>
+          <circle class="s-acc" cx="66" cy="12" r="9"/><text class="s-big" x="66" y="17" text-anchor="middle" style="fill:var(--bg);font-size:10px">4º</text>
+          <text class="s-text" x="39" y="100" text-anchor="middle">diagonal</text>
+        </g>
+        <text class="s-muted" x="180" y="126" text-anchor="middle">espera que explote → entra donde explotó</text>
+      </svg>
+    </figure>
+    <ul class="short">
+      <li>Los golpes vienen <b>siempre en el mismo orden</b>. Espera que cada uno explote y <b>entra en el lugar que acaba de explotar</b>.</li>
+      <li>Al mismo tiempo vienen los láseres: <b>del morado → del 5 → del 6 → del verde</b> (atrás → izquierda → derecha → frente).</li>
+      <li>En el dibujo, <b>1º a 4º es el orden</b> y la flecha muestra <b>por qué lado entra el láser</b>. No son los números del Bingo.</li>
+      <li>Justo después del Zikel caen <b>orbes con anillos dobles</b>: el tanque vuelve al frente de Ludra.</li>
+    </ul>
+  </section>
+
+  <!-- COLORES -->
+  <section id="colores">
+    <header><span class="eyebrow">Mira el aura de tu personaje</span><h2>Colores</h2></header>
+    <figure>
+      <svg viewBox="0 0 340 250" role="img" aria-labelledby="t-cor">
+        <title id="t-cor">Azul a la izquierda y rojo a la derecha, mirando a la marca verde</title>
+        <rect class="s-zone-b" x="20" y="30" width="150" height="200" rx="8"/>
+        <rect class="s-zone-r" x="170" y="30" width="150" height="200" rx="8"/>
+        <path class="s-line" d="M170 30 v200" stroke-dasharray="6 6" stroke-width="2"/>
+        <ellipse class="s-boss" cx="170" cy="46" rx="38" ry="14"/>
+        <text class="s-text" x="170" y="50" text-anchor="middle">Ludra · frente</text>
+        <circle class="s-blue" cx="70" cy="120" r="7"/><circle class="s-blue" cx="100" cy="150" r="7"/><circle class="s-blue" cx="60" cy="170" r="7"/><circle class="s-blue" cx="110" cy="105" r="7"/><circle class="s-blue" cx="90" cy="195" r="7"/>
+        <circle class="s-red" cx="240" cy="115" r="7"/><circle class="s-red" cx="270" cy="150" r="7"/><circle class="s-red" cx="230" cy="175" r="7"/><circle class="s-red" cx="280" cy="105" r="7"/><circle class="s-red" cx="255" cy="200" r="7"/>
+        <text class="s-big" x="95" y="80" text-anchor="middle" style="fill:var(--orb-blue)">AZUL · lado 5</text>
+        <text class="s-big" x="245" y="80" text-anchor="middle" style="fill:var(--orb-red)">ROJO · lado 6</text>
+        <text class="s-muted" x="170" y="246" text-anchor="middle">colores distintos cerca = cadena + mucho daño</text>
+      </svg>
+    </figure>
+    <ul class="short">
+      <li>Quédate en tu lado <b>hasta el final</b>, aunque Ludra cambie de lugar.</li>
+      <li><b>Azul = lado del 5</b> (izquierda) · <b>rojo = lado del 6</b> (derecha).</li>
+    </ul>
+  </section>
+
+  <!-- BINGO 2 -->
+  <section id="bingo2">
+    <header><span class="eyebrow">~25% · orbes más rápidos + anillos</span><h2>Bingo 2</h2></header>
+    <figure>
+      <svg id="g-bingo2" viewBox="0 0 356 376" role="img" aria-labelledby="t-b2"><title id="t-b2">Bingo 2: los 4 del borde sueltan el 1er rayo y salen por los orbes de las esquinas; anillos alrededor</title></svg>
+      <div class="legend"><span><i class="sw" style="border:2px solid var(--accent)"></i>4 del borde</span><span><i class="sw" style="background:var(--orb-blue)"></i>orbes</span><span><i class="sw" style="border:2px dashed var(--accent)"></i>anillos</span></div>
+      <p class="ilu">Orbes: posiciones ilustrativas.</p>
+    </figure>
+    <ul class="short">
+      <li>Mismas posiciones que en el Bingo 1.</li>
+      <li><b>4 del borde:</b> 1er rayo → orbe → vuelve → salta los anillos.</li>
+      <li>Quiénes son: <b>G2·1</b> verde-5, <b>G2·4</b> verde-6, <b>G1·1</b> morado-5, <b>G1·4</b> morado-6.</li>
+      <li>¿Muy apretado? <b>Salta primero, revela después.</b></li>
+    </ul>
+  </section>
+
+  <!-- URE -->
+  <section id="ure">
+    <header><span class="eyebrow">Antes del golpe que mata a todos</span><h2>Área de Ure</h2></header>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-labelledby="t-ure">
+        <title id="t-ure">Círculos azules y rojos; cada jugador entra en un círculo de su color, uno por círculo</title>
+        <rect class="s-arena" x="10" y="10" width="320" height="150" rx="10"/>
+        <g>
+          <circle class="s-cbf" cx="60" cy="55" r="20"/><circle class="s-cb" cx="60" cy="55" r="20"/><circle class="s-blue" cx="60" cy="55" r="6"/>
+          <circle class="s-cbf" cx="120" cy="115" r="20"/><circle class="s-cb" cx="120" cy="115" r="20"/><circle class="s-blue" cx="120" cy="115" r="6"/>
+          <circle class="s-cbf" cx="170" cy="50" r="20"/><circle class="s-cb" cx="170" cy="50" r="20"/>
+          <circle class="s-crf" cx="225" cy="115" r="20"/><circle class="s-cr" cx="225" cy="115" r="20"/><circle class="s-red" cx="225" cy="115" r="6"/>
+          <circle class="s-crf" cx="285" cy="55" r="20"/><circle class="s-cr" cx="285" cy="55" r="20"/><circle class="s-red" cx="285" cy="55" r="6"/>
+          <circle class="s-red" cx="250" cy="70" r="6"/>
+          <path class="s-accline" d="M243 78 l-10 22" style="stroke-dasharray:3 3"/>
+          <text class="s-text" x="170" y="54" text-anchor="middle" style="font-size:9px">libre</text>
+        </g>
+        <text class="s-text" x="170" y="182" text-anchor="middle">1 persona por círculo · de tu color</text>
+      </svg>
+      <div class="bar" role="img" aria-label="Espera afuera y entra solo en el último segundo">
+        <span class="seg" style="left:0;width:84%;background:var(--muted)">espera al lado</span>
+        <span class="seg" style="left:84%;width:16%;background:var(--heal)">ENTRA</span>
+      </div>
+    </figure>
+    <ul class="short">
+      <li>Entra <b>~1 s antes</b> de que termine la barra. Si entras antes, la protección se acaba antes del golpe.</li>
+      <li><b>El curandero tiene prioridad</b> en el círculo.</li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(svg, tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e); return e;
+  }
+  var X0 = 40, Y0 = 52, T = 46;
+  function cx(c) { return X0 + c * T + T / 2; }
+  function cy(r) { return Y0 + r * T + T / 2; }
+
+  var players = [];
+  for (var i = 0; i < 4; i++) players.push({ r: 3, c: i + 1, d: 1, n: 3, id: "G1·" + (i + 1), color: "var(--p1)", mark: true });
+  for (var j = 0; j < 4; j++) players.push({ r: 2, c: j + 1, d: -1, n: 3, id: "G2·" + (j + 1), color: "var(--p2)" });
+  players.push({ r: 0, c: 0, d: 1, n: 6, id: "C1", color: "var(--heal)" });
+  players.push({ r: 5, c: 5, d: -1, n: 6, id: "C2", color: "var(--heal)" });
+
+  function board(svg, northY) {
+    var defs = el(svg, "defs", {});
+    players.forEach(function (p, k) {
+      var m = el(defs, "marker", { id: svg.id + "-a" + k, viewBox: "0 0 10 10", refX: "6", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto-start-reverse" });
+      el(m, "path", { d: "M0 0 L10 5 L0 10 z", style: "fill:" + p.color });
+    });
+    var nt = el(svg, "text", { "class": "s-text", x: X0 + 3 * T, y: northY, "text-anchor": "middle", style: "font-weight:500" });
+    var tri = document.createElementNS(NS, "tspan"); tri.setAttribute("style", "fill:var(--heal)"); tri.textContent = "◆ ";
+    nt.appendChild(tri); nt.appendChild(document.createTextNode("FRENTE (marca verde)"));
+    [[11, "5"], [345, "6"]].forEach(function (s) {
+      el(svg, "circle", { "class": "s-acc", cx: s[0], cy: Y0 + 3 * T, r: 9 });
+      el(svg, "text", { "class": "s-big", x: s[0], y: Y0 + 3 * T + 4, "text-anchor": "middle", style: "fill:var(--bg);font-size:11px" }, s[1]);
+    });
+    "ABCDEF".split("").forEach(function (L, c) { el(svg, "text", { "class": "s-muted", x: cx(c), y: Y0 - 6, "text-anchor": "middle" }, L); });
+    for (var r = 0; r < 6; r++) el(svg, "text", { "class": "s-muted", x: X0 - 12, y: cy(r) + 4, "text-anchor": "middle" }, r + 1);
+    for (r = 0; r < 6; r++) for (var c = 0; c < 6; c++) el(svg, "rect", { "class": "s-tile", x: X0 + c * T + 1, y: Y0 + r * T + 1, width: T - 2, height: T - 2, rx: 4 });
+    players.forEach(function (p) {
+      for (var s = 0; s < p.n; s++) {
+        var rr = p.r + s * p.d;
+        el(svg, "rect", { x: X0 + p.c * T + 3, y: Y0 + rr * T + 3, width: T - 6, height: T - 6, rx: 3, style: "fill:" + p.color + ";opacity:" + (s === 0 ? .55 : .16) });
+      }
+    });
+    players.filter(function (p) { return p.mark; }).forEach(function (p) {
+      el(svg, "rect", { x: X0 + p.c * T + 2, y: Y0 + p.r * T + 2, width: T - 4, height: T - 4, rx: 4, style: "fill:none;stroke:var(--accent);stroke-width:2.5" });
+    });
+    players.forEach(function (p, k) {
+      var r1 = p.r + (p.n - 1) * p.d;
+      el(svg, "line", { x1: cx(p.c), y1: cy(p.r) + p.d * 12, x2: cx(p.c), y2: cy(r1) + p.d * 8, style: "stroke:" + p.color + ";stroke-width:2.2", "marker-end": "url(#" + svg.id + "-a" + k + ")" });
+    });
+    players.forEach(function (p) {
+      el(svg, "text", { "class": "s-text", x: cx(p.c), y: cy(p.r) - (p.d > 0 ? 6 : -14), "text-anchor": "middle", style: "font-weight:500" }, p.id);
+    });
+  }
+
+  var b1 = document.getElementById("g-bingo1");
+  if (b1) {
+    board(b1, 14);
+    var bt = el(b1, "text", { "class": "s-text", x: X0 + 3 * T, y: 348, "text-anchor": "middle", style: "font-weight:500" });
+    var bd = document.createElementNS(NS, "tspan"); bd.setAttribute("style", "fill:var(--mk-back)"); bd.textContent = "◆ ";
+    bt.appendChild(bd); bt.appendChild(document.createTextNode("ATRÁS (marca morada)"));
+  }
+
+  var mk = document.getElementById("mk-grid");
+  if (mk) {
+    var gx = 110, gy = 104, gt = 20;
+    for (var mr = 0; mr < 6; mr++) for (var mc = 0; mc < 6; mc++) el(mk, "rect", { "class": "s-tile", x: gx + mc * gt + 1, y: gy + mr * gt + 1, width: gt - 2, height: gt - 2, rx: 2 });
+    el(mk, "line", { x1: gx - 6, y1: gy + 3 * gt, x2: gx + 6 * gt + 6, y2: gy + 3 * gt, style: "stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3" });
+    for (var n = 1; n <= 4; n++) {
+      el(mk, "rect", { x: gx + n * gt + 1, y: gy + 3 * gt + 1, width: gt - 2, height: gt - 2, rx: 2, style: "fill:none;stroke:var(--accent);stroke-width:2" });
+      el(mk, "text", { "class": "s-text", x: gx + n * gt + gt / 2, y: gy + 3 * gt + 14, "text-anchor": "middle", style: "font-weight:500" }, n);
+    }
+    el(mk, "text", { "class": "s-muted", x: gx + 6 * gt + 10, y: gy + 3 * gt + 3 }, "centro");
+  }
+
+  var b2 = document.getElementById("g-bingo2");
+  if (b2) {
+    X0 = 40; Y0 = 62;
+    el(b2, "circle", { "class": "s-ring", cx: X0 + 3 * T, cy: Y0 + 3 * T, r: 120 });
+    el(b2, "circle", { "class": "s-ring", cx: X0 + 3 * T, cy: Y0 + 3 * T, r: 168 });
+    board(b2, 12);
+    [[20, 36, 1, 2], [336, 36, 4, 2], [20, 354, 1, 3], [336, 354, 4, 3]].forEach(function (o) {
+      el(b2, "circle", { "class": "s-glow-b", cx: o[0], cy: o[1], r: 14 });
+      el(b2, "circle", { "class": "s-blue", cx: o[0], cy: o[1], r: 7 });
+      var sx = cx(o[2]), sy = cy(o[3]);
+      el(b2, "line", { x1: sx, y1: sy, x2: o[0] + (o[0] < 178 ? 10 : -10), y2: o[1] + (o[1] < 178 ? 10 : -10), style: "stroke:var(--accent);stroke-width:2;stroke-dasharray:4 4" });
+      el(b2, "circle", { cx: sx, cy: sy, r: 16, style: "fill:none;stroke:var(--accent);stroke-width:2.5" });
+    });
+    el(b2, "text", { "class": "s-muted", x: X0 + 3 * T, y: 372, "text-anchor": "middle" }, "1er rayo → orbe → vuelve");
+  }
+})();
+</script>
+</body></html>
