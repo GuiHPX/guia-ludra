@@ -1,0 +1,651 @@
+<!doctype html><html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Guia da raid do evento Corroded Decontamination Facility (AION 2): Klawfly, Blatt e Bargott, bombas 1-8, arremesso e correntes, com desenhos. Por Shacalz, servidor Israphel."><meta property="og:type" content="website"><meta property="og:title" content="Guia da Instala&ccedil;&atilde;o Corro&iacute;da &middot; AION 2"><meta property="og:description" content="Guia da raid do evento Corroded Decontamination Facility (AION 2): Klawfly, Blatt e Bargott, bombas 1-8, arremesso e correntes, com desenhos. Por Shacalz, servidor Israphel."><meta property="og:image" content="https://guihpx.github.io/guia-ludra/evento/preview.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eaa53e"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}.lang{font:500 .8rem/1 "IBM Plex Mono",ui-monospace,Consolas,monospace;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}.lang:hover{color:var(--fg);border-color:var(--accent)}</style></head><body><title>Guia da Instalação Corroída</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: mesma série do guia do Ludra; uma coluna, cada seção = desenho grande + poucas linhas curtas; abas fixas no topo */
+:root {
+  --bg: #12151b; --surface: #1a1f28; --line: #2d3542; --fg: #e8e4dc; --muted: #9ba4b0;
+  --accent: #eaa53e;
+  --orb-blue: #4ea7ff; --orb-red: #ff5d50; --violet: #b07cff; --toxic: #9ccf4a;
+  --p1: #3cc8b5; --p2: #ff8cc6; --heal: #84d66e; --rock: #6f7885;
+  --tile: #222935; --tile-line: #3a4452;
+  --f-display: "Oxanium", "Segoe UI", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #eef1f5; --surface: #ffffff; --line: #d2d9e1; --fg: #1a1e26; --muted: #586270;
+  --accent: #a8620a; --orb-blue: #1d6ed4; --orb-red: #d0382c; --violet: #7a3fd0; --toxic: #5a8a14;
+  --p1: #0c8a7b; --p2: #c2347f; --heal: #3a8a29; --rock: #8a939e; --tile: #e3e8ee; --tile-line: #c3ccd6; color-scheme: light; } }
+:root[data-theme="light"] {
+  --bg: #eef1f5; --surface: #ffffff; --line: #d2d9e1; --fg: #1a1e26; --muted: #586270;
+  --accent: #a8620a; --orb-blue: #1d6ed4; --orb-red: #d0382c; --violet: #7a3fd0; --toxic: #5a8a14;
+  --p1: #0c8a7b; --p2: #c2347f; --heal: #3a8a29; --rock: #8a939e; --tile: #e3e8ee; --tile-line: #c3ccd6; color-scheme: light; }
+
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 56px; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+.eyebrow { font: 500 .74rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+
+header.top { padding-block: 36px 18px; display: grid; gap: 12px; justify-items: center; text-align: center; }
+.sub { font: 500 .8rem/1 var(--f-mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+nav.tabs a { display: inline-block; font: 500 .82rem/1 var(--f-mono); color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 5px; margin-right: 4px; }
+nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--fg); background: var(--surface); outline: none; }
+
+section { padding-top: 40px; display: grid; gap: 14px; scroll-margin-top: 56px; }
+section > header { display: grid; gap: 5px; border-top: 2px solid var(--line); padding-top: 16px; }
+.boss-tag { display: inline-block; font: 500 .72rem/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bg); background: var(--accent); border-radius: 4px; padding: 4px 7px; width: max-content; }
+ul.short { margin: 0; padding-left: 1.2em; display: grid; gap: 5px; }
+ul.short li::marker { color: var(--accent); }
+ol.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 5px; }
+ol.steps li::marker { color: var(--accent); font-family: var(--f-mono); }
+.call { font-family: var(--f-mono); font-size: .86rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
+figure svg { width: 100%; max-width: 460px; height: auto; margin: 0 auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; justify-content: center; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.ilu { font-size: .78rem; color: var(--muted); text-align: center; }
+
+.seq { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .88rem; }
+.chip i { font-style: normal; font: 500 .72rem/1 var(--f-mono); color: var(--bg); background: var(--accent); border-radius: 999px; width: 20px; height: 20px; display: inline-grid; place-items: center; }
+.arrow { color: var(--muted); font-family: var(--f-mono); }
+
+.react { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.react.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 540px) { .react { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 12px; display: grid; gap: 3px; text-align: center; align-content: start; min-width: 0; }
+.rc svg { width: 100%; height: auto; display: block; margin-bottom: 6px; }
+.rc b { font-family: var(--f-display); font-size: 1.02rem; }
+.rc span { font-size: .84rem; color: var(--muted); line-height: 1.35; }
+
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.check { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .9rem; display: block; }
+.check > b:first-child { display: block; margin-bottom: 2px; font-family: var(--f-display); }
+
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font: 500 .72rem/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hot td:first-child { color: var(--accent); font-weight: 600; }
+.voice { display: grid; gap: 8px; }
+.voice div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; }
+.voice q { font-family: var(--f-mono); font-size: .86rem; color: var(--muted); quotes: "\201C" "\201D"; }
+
+.bar { position: relative; height: 32px; border-radius: 6px; background: var(--tile); border: 1px solid var(--line); overflow: hidden; }
+.seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font: 500 .7rem/1.1 var(--f-mono); color: var(--bg); text-align: center; padding: 0 4px; }
+
+.sign { padding-block: 4px 10px; display: grid; gap: 4px; justify-items: center; text-align: center; background: radial-gradient(60% 80% at 50% 40%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); width: 100%; }
+.sign-wings { width: min(300px, 80%); height: auto; }
+.sign-wings .wing path { fill: var(--accent); }
+.sign-wings .gem { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.sign-pre { font: 500 .72rem/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.sign-name { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.4rem, 9vw, 3.4rem); line-height: 1.05; letter-spacing: .06em; color: var(--accent); background: linear-gradient(180deg, var(--accent) 30%, color-mix(in srgb, var(--accent) 55%, var(--orb-red))); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--accent) 35%, transparent)); }
+.sign-server { display: inline-flex; align-items: center; gap: 10px; font: 500 .82rem/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--fg); }
+.sign-server i { width: 28px; height: 1px; background: var(--accent); display: inline-block; }
+
+/* SVG */
+.s-arena { fill: var(--tile); stroke: var(--tile-line); stroke-width: 2; }
+.s-line { stroke: var(--tile-line); fill: none; }
+.s-text { fill: var(--fg); font-family: var(--f-mono); font-size: 11px; }
+.s-muted { fill: var(--muted); font-family: var(--f-mono); font-size: 10px; }
+.s-big { fill: var(--fg); font-family: var(--f-display); font-size: 13px; font-weight: 700; }
+.s-num { fill: var(--bg); font-family: var(--f-display); font-size: 11px; font-weight: 700; }
+.s-boss { fill: color-mix(in srgb, var(--accent) 35%, var(--surface)); stroke: var(--accent); stroke-width: 2; }
+.s-dps { fill: var(--fg); }
+.s-heal { fill: var(--heal); }
+.s-acc { fill: var(--accent); }
+.s-accline { stroke: var(--accent); fill: none; stroke-width: 2.5; }
+.s-dash { stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-dasharray: 4 4; }
+.s-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .75; }
+.s-aoe { fill: var(--orb-red); fill-opacity: .16; stroke: var(--orb-red); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.s-aoe-sq { fill: var(--orb-red); fill-opacity: .2; stroke: var(--orb-red); stroke-width: 1.5; }
+.s-safe { fill: var(--heal); fill-opacity: .22; stroke: var(--heal); stroke-width: 1.5; }
+.s-rock { fill: var(--rock); stroke: var(--bg); stroke-width: 1.5; }
+.s-rock-keep { fill: var(--rock); stroke: var(--heal); stroke-width: 3; }
+.s-violet { fill: var(--violet); }
+.s-red { fill: var(--orb-red); }
+.s-blue { fill: var(--orb-blue); }
+.s-orange { fill: var(--accent); }
+.s-poison { fill: var(--toxic); fill-opacity: .35; stroke: var(--toxic); stroke-width: 1.2; }
+.s-slime { fill: var(--toxic); fill-opacity: .55; stroke: var(--toxic); stroke-width: 1.5; }
+.s-bomb { fill: var(--orb-red); stroke: var(--bg); stroke-width: 1.5; }
+.s-seam { stroke: var(--violet); stroke-width: 2; stroke-dasharray: 3 4; opacity: .7; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="lang" href="../">Guia do Ludra</a><h1>Instalação Corroída</h1>
+    <span class="sub">Raid do evento · Corroded Decontamination Facility</span>
+    <div class="sign">
+      <svg class="sign-wings" viewBox="0 0 320 70" aria-hidden="true">
+        <g class="wing">
+          <path d="M148 40 C118 14, 78 8, 14 14 C56 24, 100 32, 148 40 Z" style="opacity:.95"/>
+          <path d="M148 45 C116 30, 82 28, 30 34 C68 40, 106 44, 148 45 Z" style="opacity:.7"/>
+          <path d="M148 50 C120 44, 92 46, 50 54 C84 56, 114 55, 148 50 Z" style="opacity:.45"/>
+        </g>
+        <g class="wing" transform="translate(320,0) scale(-1,1)">
+          <path d="M148 40 C118 14, 78 8, 14 14 C56 24, 100 32, 148 40 Z" style="opacity:.95"/>
+          <path d="M148 45 C116 30, 82 28, 30 34 C68 40, 106 44, 148 45 Z" style="opacity:.7"/>
+          <path d="M148 50 C120 44, 92 46, 50 54 C84 56, 114 55, 148 50 Z" style="opacity:.45"/>
+        </g>
+        <path class="gem" d="M160 22 l11 20 l-11 20 l-11 -20 z"/>
+      </svg>
+      <span class="sign-pre">guia feito por</span>
+      <span class="sign-name">Shacalz</span>
+      <span class="sign-server"><i></i>Servidor Israphel<i></i></span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Seções">
+    <a href="#evento">Evento</a><a href="#antes">Antes</a><a href="#klawfly">Klawfly</a><a href="#blatt">Blatt</a><a href="#bargott">Bargott</a><a href="#bombas">Bombas 1–8</a><a href="#arremesso">Arremesso</a><a href="#correntes">Correntes</a>
+  </nav>
+
+  <!-- EVENTO -->
+  <section id="evento">
+    <header><span class="eyebrow">Até a manutenção de 15/12</span><h2>O evento</h2></header>
+    <div class="checks">
+      <div class="check"><b>Entrada</b>Menu › Sanctuary › Corroded Decontamination Facility</div>
+      <div class="check"><b>Requisito</b>Item level 2.100 · 10 jogadores</div>
+      <div class="check"><b>Status nivelado</b>Todo mundo fica parecido: o que conta é a mecânica</div>
+      <div class="check"><b>Recompensa</b>5.000 moedas por kill do Bargott · 7 por semana (por servidor)</div>
+      <div class="check"><b>Revives</b>5 por tentativa, nas áreas dos chefes</div>
+      <div class="check"><b>Moedas</b>Somem toda quarta: gaste na loja na mesma semana</div>
+    </div>
+    <p class="ilu">Três chefes em ordem: Klawfly → Blatt → Bargott. O Bargott entra em fúria com 8 minutos.</p>
+    <h3>Loja do evento</h3>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Item</th><th class="num">Custo</th><th class="num">Limite/semana</th></tr></thead>
+        <tbody>
+          <tr class="hot"><td>Sync Stone (Unique)</td><td class="num">500</td><td class="num">5</td></tr>
+          <tr class="hot"><td>Philosopher's Stone: Revelation</td><td class="num">300</td><td class="num">1</td></tr>
+          <tr><td>Gear Change Voucher: Fire Temple</td><td class="num">500</td><td class="num">2</td></tr>
+          <tr><td>Gear Change Voucher: Ferocious Horn Den</td><td class="num">500</td><td class="num">2</td></tr>
+          <tr><td>Wrathful Material Selection Chest</td><td class="num">500</td><td class="num">3</td></tr>
+          <tr><td>Radiant Odyle</td><td class="num">500</td><td class="num">3</td></tr>
+          <tr><td>100.000 Abyss Points</td><td class="num">700</td><td class="num">1</td></tr>
+          <tr><td>100 Soul Crystals</td><td class="num">50</td><td class="num">30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="short">
+      <li><b>2 kills por semana já compram a loja inteira</b> (10.000 moedas).</li>
+      <li>O limite é <b>por servidor</b>, dividido entre os seus personagens. Prioridade: <b>Sync Stone</b> e <b>Philosopher's Stone</b>.</li>
+    </ul>
+  </section>
+
+  <!-- ANTES -->
+  <section id="antes">
+    <header><span class="eyebrow">Combinar antes de cada chefe</span><h2>Antes de começar</h2></header>
+    <div class="checks">
+      <div class="check"><b>Klawfly</b>Ordem 1 a 8 das bolas roxas · qual pedra fica de pé</div>
+      <div class="check"><b>Blatt</b>4 duplas das slimes (1 curandeiro + 1 DPS) · G1 e G2 revezam os tentáculos</div>
+      <div class="check"><b>Bargott</b>Posições 1 a 8 das bombas · curandeiros no meio no arremesso</div>
+      <div class="check"><b>Marcação</b>O líder marca os pontos 1 a 8 do Bargott no chão (veja <a href="#bombas">Bombas 1–8</a>)</div>
+    </div>
+  </section>
+
+  <!-- KLAWFLY -->
+  <section id="klawfly">
+    <header><span class="boss-tag">Chefe 1</span><h2>Devouring Klawfly</h2></header>
+
+    <h3>Pedras (75% e 35%)</h3>
+    <figure>
+      <svg viewBox="0 0 340 270" role="img" aria-labelledby="t-rock">
+        <title id="t-rock">Oito pedras em volta do Klawfly; os jogadores 1 a 4 ficam perto das pedras para ele pular e quebrar sete; uma pedra fica de pé e o grupo se esconde atrás dela</title>
+        <circle class="s-arena" cx="170" cy="135" r="122"/>
+        <path d="M157 230 L183 230 L198 254 L142 254 Z" class="s-safe"/>
+        <ellipse class="s-boss" cx="170" cy="135" rx="24" ry="16"/>
+        <text class="s-text" x="170" y="139" text-anchor="middle">boss</text>
+        <g>
+          <circle class="s-rock" cx="258" cy="135" r="11"/><circle class="s-rock" cx="232" cy="197" r="11"/>
+          <circle class="s-rock" cx="108" cy="197" r="11"/><circle class="s-rock" cx="82" cy="135" r="11"/>
+          <circle class="s-rock" cx="108" cy="73" r="11"/><circle class="s-rock" cx="170" cy="47" r="11"/>
+          <circle class="s-rock" cx="232" cy="73" r="11"/>
+          <circle class="s-rock-keep" cx="170" cy="221" r="12"/>
+        </g>
+        <path class="s-dash" d="M150 145 L80 172 M160 120 L130 42 M190 125 L262 95 M188 150 L240 205"/>
+        <g>
+          <circle class="s-acc" cx="70" cy="176" r="10"/><text class="s-num" x="70" y="180" text-anchor="middle">1</text>
+          <circle class="s-acc" cx="128" cy="36" r="10"/><text class="s-num" x="128" y="40" text-anchor="middle">2</text>
+          <circle class="s-acc" cx="272" cy="93" r="10"/><text class="s-num" x="272" y="97" text-anchor="middle">3</text>
+          <circle class="s-acc" cx="250" cy="213" r="10"/><text class="s-num" x="250" y="217" text-anchor="middle">4</text>
+        </g>
+        <circle class="s-dps" cx="160" cy="244" r="4.5"/><circle class="s-dps" cx="172" cy="248" r="4.5"/><circle class="s-dps" cx="184" cy="243" r="4.5"/>
+        <text class="s-text" x="214" y="244">grupo atrás</text>
+        <text class="s-text" x="214" y="257">da pedra</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:var(--accent);border-radius:50%"></i>jogadores marcados 1–4</span><span><i class="sw" style="background:var(--rock);border-radius:50%"></i>pedra para quebrar</span><span><i class="sw" style="background:var(--rock);border:2px solid var(--heal);border-radius:50%"></i>pedra do time (não quebrar)</span></div>
+    </figure>
+    <ul class="short">
+      <li>Caem <b>8 pedras</b>. Os marcados <b>1 → 2 → 3 → 4</b> ficam colados nas pedras: o Klawfly pula em cada um, nessa ordem, e quebra as pedras do lado.</li>
+      <li><b>Quebrem 7 e deixem 1 de pé.</b> Depois ele pula no meio e explode tudo: o grupo se esconde <b>atrás</b> dessa pedra.</li>
+      <li>Logo depois vem um laser para a frente: corram para <b>as costas</b> do Klawfly.</li>
+    </ul>
+
+    <h3>Bolas roxas (50%)</h3>
+    <figure>
+      <svg viewBox="0 0 340 230" role="img" aria-labelledby="t-orb">
+        <title id="t-orb">Oito bolas em volta do Klawfly, pegas uma de cada vez na ordem combinada, só quando estão roxas</title>
+        <circle class="s-arena" cx="170" cy="112" r="104"/>
+        <ellipse class="s-boss" cx="170" cy="112" rx="22" ry="15"/>
+        <text class="s-text" x="170" y="116" text-anchor="middle">boss</text>
+        <g>
+          <circle class="s-violet" cx="170" cy="40" r="11"/><text class="s-num" x="170" y="44" text-anchor="middle">1</text>
+          <circle class="s-violet" cx="221" cy="61" r="11"/><text class="s-num" x="221" y="65" text-anchor="middle">2</text>
+          <circle class="s-violet" cx="242" cy="112" r="11"/><text class="s-num" x="242" y="116" text-anchor="middle">3</text>
+          <circle class="s-violet" cx="221" cy="163" r="11"/><text class="s-num" x="221" y="167" text-anchor="middle">4</text>
+          <circle class="s-violet" cx="170" cy="184" r="11"/><text class="s-num" x="170" y="188" text-anchor="middle">5</text>
+          <circle class="s-violet" cx="119" cy="163" r="11"/><text class="s-num" x="119" y="167" text-anchor="middle">6</text>
+          <circle class="s-violet" cx="98" cy="112" r="11"/><text class="s-num" x="98" y="116" text-anchor="middle">7</text>
+          <circle class="s-violet" cx="119" cy="61" r="11"/><text class="s-num" x="119" y="65" text-anchor="middle">8</text>
+        </g>
+        <path class="s-accline" d="M254 112 h22 M268 105 l8 7 l-8 7"/>
+        <text class="s-muted" x="286" y="108">vão para</text>
+        <text class="s-muted" x="286" y="120">a parede</text>
+        <text class="s-muted" x="170" y="226" text-anchor="middle">a ordem 1–8 é do grupo · combinem antes</text>
+      </svg>
+      <div class="bar" role="img" aria-label="Roxo: o próximo pega. Laranja: todos esperam cerca de 2 segundos.">
+        <span class="seg" style="left:0;width:25%;background:var(--violet)">ROXO: nº 1 pega</span>
+        <span class="seg" style="left:25%;width:25%;background:var(--accent)">LARANJA: espera</span>
+        <span class="seg" style="left:50%;width:25%;background:var(--violet)">ROXO: nº 2 pega</span>
+        <span class="seg" style="left:75%;width:25%;background:var(--accent)">LARANJA: espera</span>
+      </div>
+    </figure>
+    <ul class="short">
+      <li><b>Uma pessoa por vez</b>, na ordem. Só pegue quando a bola estiver <b>roxa</b>.</li>
+      <li>Depois de cada uma, as outras ficam <b>laranja ~2 s</b>: ninguém encosta. Pegar laranja dá dano na raid toda.</li>
+      <li>As bolas vão andando para fora: <b>se uma chegar na parede, a raid morre</b>. Curandeiros primeiro na ordem.</li>
+    </ul>
+
+    <div class="react two-col">
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Meio círculo e depois círculo inteiro em volta do boss">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <path class="s-aoe-sq" d="M80 56 L80 8 A48 48 0 0 1 80 104 Z"/>
+          <circle class="s-aoe" cx="80" cy="56" r="30"/>
+          <ellipse class="s-boss" cx="80" cy="56" rx="12" ry="8"/>
+          <circle class="s-dps" cx="36" cy="56" r="5"/>
+        </svg>
+        <b>Meia-lua + círculo</b><span>Saia da metade marcada, depois do círculo dele</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Boss na parede puxa todo mundo; corra para longe">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle class="s-poison" cx="22" cy="56" r="16"/>
+          <ellipse class="s-boss" cx="22" cy="56" rx="10" ry="7"/>
+          <path class="s-dash" d="M36 56 H70"/>
+          <circle class="s-dps" cx="96" cy="56" r="5"/>
+          <path class="s-accline" d="M104 56 H140 M132 48 l9 8 l-9 8"/>
+        </svg>
+        <b>Puxão da teia</b><span>Ele cava na parede e puxa: corra e esquive para longe</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Ele persegue um jogador por baixo da terra deixando rastro de veneno">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <path d="M20 86 Q50 40 90 60" style="fill:none;stroke:var(--toxic);stroke-width:9;opacity:.45;stroke-linecap:round"/>
+          <ellipse cx="94" cy="58" rx="9" ry="5" style="fill:var(--rock)"/>
+          <circle class="s-dps" cx="126" cy="40" r="5"/>
+          <path class="s-accline" d="M132 36 l14 -12 M138 22 l8 1 l-1 8"/>
+        </svg>
+        <b>Perseguição por baixo</b><span>Terra andando atrás de você? Fuja · ninguém pisa no rastro</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Aranhas pequenas: mate rápido">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <g class="s-violet"><circle cx="50" cy="40" r="7"/><circle cx="104" cy="36" r="7"/><circle cx="76" cy="74" r="7"/></g>
+          <circle class="s-poison" cx="118" cy="80" r="12"/>
+          <circle class="s-dps" cx="40" cy="80" r="5"/>
+        </svg>
+        <b>Aranhas (&lt;35%)</b><span>Mate rápido e não pise na teia</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLATT -->
+  <section id="blatt">
+    <header><span class="boss-tag">Chefe 2</span><h2>Black Blood Blatt</h2></header>
+
+    <h3>Tentáculos de cor (75%)</h3>
+    <figure>
+      <svg viewBox="0 0 340 250" role="img" aria-labelledby="t-tent">
+        <title id="t-tent">Blatt brilha roxo; jogador fica entre dois tentáculos para o tiro passar no vão e depois entra no tentáculo roxo</title>
+        <circle class="s-arena" cx="170" cy="125" r="115"/>
+        <circle cx="170" cy="125" r="24" style="fill:none;stroke:var(--violet);stroke-width:5;opacity:.6"/>
+        <ellipse class="s-boss" cx="170" cy="125" rx="18" ry="13"/>
+        <g>
+          <circle class="s-violet" cx="258" cy="125" r="13"/>
+          <circle class="s-red" cx="214" cy="201" r="13"/>
+          <circle class="s-violet" cx="126" cy="201" r="13"/>
+          <circle class="s-red" cx="82" cy="125" r="13"/>
+          <circle class="s-violet" cx="126" cy="49" r="13"/>
+          <circle class="s-red" cx="214" cy="49" r="13"/>
+        </g>
+        <path d="M187 135 L290 194" style="stroke:var(--orb-red);stroke-width:6;opacity:.35"/>
+        <circle class="s-dps" cx="247" cy="170" r="6"/>
+        <path class="s-accline" d="M250 162 L256 142 M250 147 l6 -7 l5 9"/>
+        <text class="s-text" x="170" y="246" text-anchor="middle">boss ROXO → entre no tentáculo ROXO</text>
+        <text class="s-muted" x="282" y="214" text-anchor="middle">tiro passa</text>
+        <text class="s-muted" x="282" y="226" text-anchor="middle">no vão</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:var(--violet);border-radius:50%"></i>tentáculo roxo</span><span><i class="sw" style="background:var(--orb-red);border-radius:50%"></i>tentáculo vermelho</span></div>
+    </figure>
+    <ol class="steps">
+      <li>Veja a cor do Blatt (ele brilha roxo ou vermelho).</li>
+      <li>Fique <b>no vão entre dois tentáculos</b>: o tiro em linha que vem em você passa sem destruir nenhum.</li>
+      <li>Desvie do tiro e <b>entre num tentáculo da mesma cor do boss</b>. É o único lugar seguro da explosão.</li>
+      <li>Ele troca de cor e repete: faça de novo com a outra cor. Espalhem, um tentáculo por pessoa.</li>
+    </ol>
+    <div class="voice">
+      <div><q>Violet death crashes down, burning red</q><span><b style="color:var(--violet)">Roxo primeiro</b>, depois <b style="color:var(--orb-red)">vermelho</b></span></div>
+      <div><q>Red blood bursts forth, and violet chaos writhes!</q><span><b style="color:var(--orb-red)">Vermelho primeiro</b>, depois <b style="color:var(--violet)">roxo</b></span></div>
+    </div>
+
+    <h3>Slimes (35%)</h3>
+    <figure>
+      <svg viewBox="0 0 340 250" role="img" aria-labelledby="t-slime">
+        <title id="t-slime">Quatro slimes em quadrado, uma dupla em cada; o tiro laranja é apontado para fora da slime e o raio verde é bloqueado pelo jogador</title>
+        <rect class="s-arena" x="10" y="10" width="320" height="220" rx="10"/>
+        <ellipse class="s-boss" cx="170" cy="120" rx="22" ry="15"/>
+        <text class="s-text" x="170" y="124" text-anchor="middle">boss</text>
+        <g>
+          <circle cx="80" cy="60" r="30" style="fill:none;stroke:var(--toxic);stroke-dasharray:4 3"/><circle class="s-slime" cx="80" cy="60" r="13"/>
+          <circle cx="260" cy="60" r="30" style="fill:none;stroke:var(--toxic);stroke-dasharray:4 3"/><circle class="s-slime" cx="260" cy="60" r="13"/>
+          <circle cx="80" cy="180" r="30" style="fill:none;stroke:var(--toxic);stroke-dasharray:4 3"/><circle class="s-slime" cx="80" cy="180" r="13"/>
+          <circle cx="260" cy="180" r="30" style="fill:none;stroke:var(--toxic);stroke-dasharray:4 3"/><circle class="s-slime" cx="260" cy="180" r="13"/>
+        </g>
+        <g>
+          <circle class="s-heal" cx="58" cy="44" r="5"/><circle class="s-dps" cx="106" cy="40" r="5"/>
+          <circle class="s-heal" cx="282" cy="44" r="5"/><circle class="s-dps" cx="240" cy="44" r="5"/>
+          <circle class="s-heal" cx="58" cy="196" r="5"/><circle class="s-dps" cx="100" cy="196" r="5"/>
+          <circle class="s-heal" cx="282" cy="196" r="5"/><circle class="s-dps" cx="240" cy="196" r="5"/>
+        </g>
+        <path d="M185 130 L240 196" style="stroke:var(--heal);stroke-width:5;opacity:.6"/>
+        <path d="M152 108 L106 40 L86 10" style="stroke:var(--accent);stroke-width:5;opacity:.5"/>
+        <text class="s-muted" x="170" y="22" text-anchor="middle" dx="40">laranja: passa longe da slime</text>
+        <text class="s-muted" x="170" y="224" text-anchor="middle">verde: entre na frente</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:var(--toxic);border-radius:50%"></i>slime</span><span><i class="sw" style="background:var(--heal);border-radius:50%"></i>curandeiro</span><span><i class="sw" style="background:var(--fg);border-radius:50%"></i>DPS</span></div>
+      <div class="bar" role="img" aria-label="Mantenha a slime com pouca vida e mate quando faltarem menos de 2 segundos">
+        <span class="seg" style="left:0;width:86%;background:var(--muted)">mantenha a slime com pouca vida (sem matar)</span>
+        <span class="seg" style="left:86%;width:14%;background:var(--heal)">MATE</span>
+      </div>
+    </figure>
+    <ul class="short">
+      <li><b>4 duplas</b> (1 curandeiro + 1 DPS), uma dentro da área de cada slime.</li>
+      <li><b>Tiro laranja/vermelho:</b> vire para que passe <b>longe da slime</b>. <b>Raio verde:</b> entre na frente dele, porque ele cura a slime.</li>
+      <li>Mate a slime só com <b>menos de 2 s</b> no cast final. A área segura dura só ~3 s.</li>
+    </ul>
+
+    <div class="react">
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Pise nos tentáculos pequenos antes de crescerem, revezando os grupos">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle class="s-violet" cx="50" cy="60" r="7"/><circle class="s-violet" cx="110" cy="44" r="7"/>
+          <circle style="fill:var(--p1)" cx="50" cy="60" r="4"/>
+          <circle style="fill:var(--p2)" cx="96" cy="70" r="5"/>
+          <path class="s-accline" d="M100 64 l6 -10 M100 56 l6 -3 l1 7"/>
+          <text class="s-muted" x="80" y="100" text-anchor="middle">G1 · G2 · G1…</text>
+        </svg>
+        <b>Tentáculos pequenos</b><span>"Flee from the filth…": pise antes de crescer · 1 por vez · revezem G1 e G2</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Tentáculo grande agarrou alguém: DPS batem nele">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <path d="M80 92 Q66 64 82 44 Q96 28 84 16" style="fill:none;stroke:var(--violet);stroke-width:8;stroke-linecap:round"/>
+          <circle class="s-dps" cx="86" cy="40" r="5"/>
+          <circle class="s-dps" cx="34" cy="70" r="5"/><circle class="s-dps" cx="128" cy="70" r="5"/>
+          <path class="s-dash" d="M40 66 L74 52 M122 66 L94 52"/>
+        </svg>
+        <b>Agarrou alguém</b><span>Tentáculo cresceu e pegou? DPS batem nele para soltar</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Giro que vira cone; saia de lado">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <path class="s-aoe-sq" d="M70 56 L150 20 L150 92 Z"/>
+          <ellipse class="s-boss" cx="62" cy="56" rx="13" ry="9"/>
+          <path d="M44 34 A28 28 0 1 0 44 78" style="fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3"/>
+          <circle class="s-dps" cx="108" cy="98" r="5"/>
+        </svg>
+        <b>Giro → cone</b><span>Ele gira e solta um cone: saia de lado</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Linhas no chão em sequência e anéis que puxam para o centro">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <rect class="s-aoe-sq" x="14" y="20" width="132" height="12"/><rect class="s-aoe-sq" x="14" y="50" width="132" height="12" style="opacity:.6"/>
+          <circle cx="80" cy="84" r="16" style="fill:none;stroke:var(--violet);stroke-width:2;stroke-dasharray:4 3"/>
+          <path d="M60 84 h10 M100 84 h-10" style="stroke:var(--violet);stroke-width:2"/>
+          <circle class="s-dps" cx="128" cy="84" r="5"/>
+        </svg>
+        <b>Linhas + anéis</b><span>Desvie das linhas em sequência · esquive dos anéis que puxam ao centro</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Dois marcados levam o círculo vermelho para a borda; o resto pula a onda">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle class="s-aoe" cx="24" cy="30" r="16"/><circle class="s-dps" cx="24" cy="30" r="4"/>
+          <circle class="s-aoe" cx="136" cy="82" r="16"/><circle class="s-dps" cx="136" cy="82" r="4"/>
+          <circle class="s-ring" cx="80" cy="56" r="26"/>
+          <path class="s-accline" d="M70 72 Q80 48 92 70"/>
+        </svg>
+        <b>Círculos vermelhos</b><span>Marcados vão para a borda · resto pula a onda</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Dois marcados com olho: saia do círculo pequeno e role de volta para o centro">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle class="s-ring" cx="80" cy="56" r="40"/><circle class="s-aoe" cx="80" cy="56" r="14"/>
+          <circle class="s-dps" cx="104" cy="56" r="5"/>
+          <path class="s-accline" d="M100 64 Q90 76 82 62"/>
+        </svg>
+        <b>Olhos (2 marcados)</b><span>Saia do círculo pequeno e role de volta ao centro</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARGOTT -->
+  <section id="bargott">
+    <header><span class="boss-tag">Chefe 3</span><h2>Terminator Bargott</h2></header>
+    <div class="seq" aria-label="Abertura do Bargott">
+      <span class="chip"><i>1</i>3 golpes</span><span class="arrow">→</span>
+      <span class="chip"><i>2</i>Onda de fogo</span><span class="arrow">→</span>
+      <span class="chip"><i>3</i>Poças na borda</span><span class="arrow">→</span>
+      <span class="chip"><i>4</i>3 pancadas juntas</span><span class="arrow">→</span>
+      <span class="chip"><i>5</i>75%: bombas 1–8</span><span class="arrow">→</span>
+      <span class="chip"><i>6</i>50%: arremesso</span><span class="arrow">→</span>
+      <span class="chip"><i>7</i>Correntes</span><span class="arrow">→</span>
+      <span class="chip"><i>8</i>35%: bombas de novo</span>
+    </div>
+    <div class="react">
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Três golpes: fora, fora, dentro">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <g transform="translate(8,32)"><circle class="s-aoe" cx="22" cy="22" r="10"/><circle class="s-dps" cx="40" cy="22" r="3.5"/></g>
+          <g transform="translate(56,32)"><circle class="s-aoe" cx="22" cy="22" r="16"/><circle class="s-dps" cx="44" cy="22" r="3.5"/></g>
+          <g transform="translate(104,32)"><circle class="s-aoe" cx="22" cy="22" r="22"/><circle cx="22" cy="22" r="10" style="fill:var(--tile);stroke:var(--heal);stroke-width:1.5"/><circle class="s-dps" cx="22" cy="22" r="3.5"/></g>
+          <text class="s-muted" x="30" y="94" text-anchor="middle">fora</text><text class="s-muted" x="78" y="94" text-anchor="middle">fora</text><text class="s-muted" x="126" y="94" text-anchor="middle">dentro</text>
+        </svg>
+        <b>3 golpes</b><span>Fora → fora → dentro</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Onda de fogo saindo do centro: pule">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle cx="80" cy="56" r="34" style="fill:none;stroke:var(--orb-red);stroke-width:3;opacity:.7"/>
+          <ellipse class="s-boss" cx="80" cy="56" rx="12" ry="8"/>
+          <path class="s-accline" d="M104 82 Q116 46 132 80 M126 74 l6 7 l3 -9"/>
+          <circle class="s-dps" cx="136" cy="86" r="5"/>
+        </svg>
+        <b>Onda de fogo</b><span>Ele vai ao meio e solta a onda: pule</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Grupo na borda soltando as poças longe do centro">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <g class="s-poison"><circle cx="18" cy="22" r="8"/><circle cx="18" cy="44" r="8"/><circle cx="18" cy="66" r="8"/><circle cx="34" cy="90" r="8"/></g>
+          <circle class="s-dps" cx="30" cy="30" r="4.5"/><circle class="s-dps" cx="32" cy="52" r="4.5"/><circle class="s-dps" cx="30" cy="72" r="4.5"/>
+          <path class="s-accline" d="M44 52 H120 M112 44 l9 8 l-9 8"/>
+          <ellipse class="s-boss" cx="134" cy="52" rx="12" ry="8"/>
+        </svg>
+        <b>Poças</b><span>Juntos na borda, larguem lá e voltem correndo ao boss</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Três marcas vermelhas: um lado, outro lado e o meio, todos juntos">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <ellipse class="s-boss" cx="80" cy="22" rx="16" ry="9"/>
+          <circle class="s-aoe-sq" cx="38" cy="66" r="16"/><circle class="s-aoe-sq" cx="122" cy="66" r="16"/><circle class="s-aoe-sq" cx="80" cy="74" r="16"/>
+          <text class="s-num" x="38" y="70" text-anchor="middle" style="fill:var(--fg)">1</text><text class="s-num" x="122" y="70" text-anchor="middle" style="fill:var(--fg)">2</text><text class="s-num" x="80" y="78" text-anchor="middle" style="fill:var(--fg)">3</text>
+        </svg>
+        <b>3 pancadas juntas</b><span>Todos em cada marca vermelha: lado, lado, meio</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Bola azul do flash: vire o personagem de costas">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle class="s-blue" cx="40" cy="56" r="12"/><circle cx="40" cy="56" r="22" style="fill:none;stroke:var(--orb-blue);stroke-dasharray:3 3"/>
+          <circle class="s-dps" cx="100" cy="56" r="6"/>
+          <path class="s-accline" d="M108 56 H136 M128 48 l9 8 l-9 8"/>
+        </svg>
+        <b>Flash</b><span>Arma azul + bola azul: vire o personagem de costas</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Ele bate na barriga e solta um laser que gira; fique atrás ou longe">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <path class="s-aoe-sq" d="M70 56 L156 30 L156 82 Z"/>
+          <ellipse class="s-boss" cx="62" cy="56" rx="14" ry="10"/>
+          <path d="M120 22 A60 60 0 0 1 120 90" style="fill:none;stroke:var(--orb-red);stroke-width:1.5;stroke-dasharray:3 3"/>
+          <circle class="s-dps" cx="24" cy="56" r="5"/>
+        </svg>
+        <b>Laser da barriga</b><span>Bate 2× na barriga: fique atrás ou bem longe</span>
+      </div>
+    </div>
+    <ul class="short">
+      <li><b>Pancadas juntas:</b> ele agarra o jogador <b>mais longe</b>. Não deixe ser o curandeiro.</li>
+      <li><b>Poças:</b> fiquem parados enquanto caem. Na próxima onda de fogo as antigas explodem, então larguem em outra borda.</li>
+      <li><b>Aura vermelha:</b> depois das pancadas, 3 jogadores ficam com aura vermelha. Eles podem pisar numa poça mal colocada para apagar, mas <b>tomam dano</b> a cada uma: precisa de cura ou invencibilidade.</li>
+      <li><b>Buracos negros:</b> vêm 2 seguidos, desvie dos dois. <b>Rolagem:</b> primeiro no mais longe, depois no mais perto.</li>
+      <li>Fúria com <b>8 minutos</b>.</li>
+    </ul>
+  </section>
+
+  <!-- BOMBAS -->
+  <section id="bombas">
+    <header><span class="eyebrow">75% e 35% · pontos fixos</span><h2>Bombas 1–8</h2></header>
+    <figure>
+      <svg viewBox="0 0 340 330" role="img" aria-labelledby="t-bomb">
+        <title id="t-bomb">Pontos fixos 1 a 8 no quadrado do Bargott, vistos de onde ele começa olhando para a entrada; ele rola na ordem 1 a 8</title>
+        <text class="s-big" x="170" y="18" text-anchor="middle">ENTRADA</text>
+        <rect class="s-arena" x="40" y="30" width="260" height="260" rx="8"/>
+        <polyline points="90,240 90,160 170,160 170,80 250,160 170,240 250,240 250,80" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5;opacity:.8"/>
+        <g>
+          <circle class="s-acc" cx="90" cy="240" r="15"/><text class="s-big" x="90" y="245" text-anchor="middle" style="fill:var(--bg)">1</text>
+          <circle class="s-acc" cx="90" cy="160" r="15"/><text class="s-big" x="90" y="165" text-anchor="middle" style="fill:var(--bg)">2</text>
+          <circle class="s-acc" cx="170" cy="160" r="15"/><text class="s-big" x="170" y="165" text-anchor="middle" style="fill:var(--bg)">3</text>
+          <circle class="s-acc" cx="170" cy="80" r="15"/><text class="s-big" x="170" y="85" text-anchor="middle" style="fill:var(--bg)">4</text>
+          <circle class="s-acc" cx="250" cy="160" r="15"/><text class="s-big" x="250" y="165" text-anchor="middle" style="fill:var(--bg)">5</text>
+          <circle class="s-acc" cx="170" cy="240" r="15"/><text class="s-big" x="170" y="245" text-anchor="middle" style="fill:var(--bg)">6</text>
+          <circle class="s-acc" cx="250" cy="240" r="15"/><text class="s-big" x="250" y="245" text-anchor="middle" style="fill:var(--bg)">7</text>
+          <circle class="s-acc" cx="250" cy="80" r="15"/><text class="s-big" x="250" y="85" text-anchor="middle" style="fill:var(--bg)">8</text>
+        </g>
+        <ellipse class="s-boss" cx="170" cy="306" rx="64" ry="13"/>
+        <text class="s-text" x="170" y="310" text-anchor="middle">Bargott começa</text>
+        <text class="s-muted" x="44" y="310">← esquerda</text>
+        <text class="s-muted" x="296" y="310" text-anchor="end">direita →</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:var(--accent);border-radius:50%"></i>ponto fixo (seu número)</span><span><i class="sw" style="border:2px dashed var(--accent)"></i>caminho da rolagem 1→8</span></div>
+      <p class="ilu">Visto de onde o Bargott começa, olhando para a entrada.</p>
+    </figure>
+    <ul class="short">
+      <li>Ele vai ao meio, aparecem bombas e <b>8 jogadores ganham um número</b>. Ele rola em cada um, de 1 a 8, e esmaga as bombas no caminho.</li>
+      <li><b>Os pontos não mudam, só o seu número.</b> Viu seu número? Vá direto para o ponto dele.</li>
+      <li><b>Linha do meio:</b> 6 (perto do Bargott) → 3 (centro) → 4 (perto da entrada). <b>Esquerda:</b> 1 e 2. <b>Direita:</b> 7, 5 e 8.</li>
+      <li>Melee: bloqueie ou dê um passo de lado quando ele rolar em você. Depois do 8 ainda vem <b>mais uma rolagem</b>.</li>
+      <li>Bomba que sobrar <b>explode na raid toda</b>.</li>
+    </ul>
+    <p class="ilu">Existem outros jeitos (por exemplo o "148"). Escolham um e usem sempre o mesmo.</p>
+  </section>
+
+  <!-- ARREMESSO -->
+  <section id="arremesso">
+    <header><span class="eyebrow">50% · 30 segundos</span><h2>Arremesso de bombas</h2></header>
+    <figure>
+      <svg viewBox="0 0 340 296" role="img" aria-labelledby="t-throw">
+        <title id="t-throw">Bargott pula para a plataforma do lado; o grupo pega bombas no chão, fica na frente dele, aperta Tab e F para jogar</title>
+        <rect class="s-arena" x="110" y="8" width="120" height="50" rx="8"/>
+        <ellipse class="s-boss" cx="170" cy="33" rx="30" ry="12"/>
+        <text class="s-text" x="170" y="37" text-anchor="middle">Bargott</text>
+        <rect class="s-arena" x="20" y="80" width="300" height="190" rx="8"/>
+        <path class="s-seam" d="M120 80 V270 M220 80 V270 M20 143 H320 M20 206 H320"/>
+        <g>
+          <circle class="s-bomb" cx="52" cy="110" r="7"/><circle class="s-bomb" cx="86" cy="180" r="7"/><circle class="s-bomb" cx="60" cy="240" r="7"/>
+          <circle class="s-bomb" cx="150" cy="112" r="7"/><circle class="s-bomb" cx="190" cy="176" r="7"/><circle class="s-bomb" cx="150" cy="238" r="7"/>
+          <circle class="s-bomb" cx="252" cy="108" r="7"/><circle class="s-bomb" cx="286" cy="176" r="7"/><circle class="s-bomb" cx="260" cy="244" r="7"/>
+          <circle class="s-bomb" cx="100" cy="122" r="7"/><circle class="s-bomb" cx="240" cy="210" r="7"/><circle class="s-bomb" cx="196" cy="252" r="7"/>
+        </g>
+        <circle class="s-dps" cx="96" cy="190" r="6"/>
+        <path class="s-dash" d="M100 184 L160 100"/>
+        <circle class="s-dps" cx="164" cy="96" r="6"/>
+        <path class="s-accline" d="M166 86 Q168 70 170 50 M164 58 l6 -9 l5 9"/>
+        <circle class="s-heal" cx="170" cy="168" r="6"/><circle class="s-heal" cx="184" cy="160" r="6"/>
+        <text class="s-muted" x="170" y="290" text-anchor="middle">bombas no chão · linhas roxas = veneno</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:var(--orb-red);border-radius:50%"></i>bomba</span><span><i class="sw" style="background:var(--heal);border-radius:50%"></i>curandeiros no meio</span><span><i class="sw" style="border:2px dashed var(--violet)"></i>juntas com veneno</span></div>
+    </figure>
+    <ol class="steps">
+      <li>Pegue uma bomba com <b>F</b>.</li>
+      <li>Fique <b>na frente</b> do Bargott.</li>
+      <li>Aperte <b>Tab</b> para mirar nele.</li>
+      <li>Aperte <b>F</b> para jogar.</li>
+    </ol>
+    <ul class="short">
+      <li>Precisa de <b>8 acertos com 12 bombas em 30 s</b>, ou a raid morre. De costas ou sem mirar, a bomba não sai.</li>
+      <li><b>Curandeiros no meio:</b> curam e limpam a queimadura das bolas de fogo.</li>
+      <li>Não pise nas <b>junções do chão</b> (viram veneno) e cuidado com os <b>martelos</b> que caem: derrubam e batem forte.</li>
+      <li>Depois do arremesso o veneno das junções some, mas <b>os martelos continuam caindo</b> até o fim.</li>
+    </ul>
+  </section>
+
+  <!-- CORRENTES -->
+  <section id="correntes">
+    <header><span class="eyebrow">"Chain throwing time!"</span><h2>Correntes</h2></header>
+    <div class="react two-col">
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Jogador com corrente girando passa pelas bombas para destruir">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle class="s-bomb" cx="110" cy="40" r="7"/><circle class="s-bomb" cx="128" cy="78" r="7"/>
+          <circle cx="50" cy="60" r="16" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 3"/>
+          <circle class="s-dps" cx="50" cy="60" r="5"/>
+          <path class="s-accline" d="M68 54 L98 44 M90 38 l9 6 l-9 6"/>
+        </svg>
+        <b>Com corrente</b><span>Passe nas bombas do chão em ~10 s</span>
+      </div>
+      <div class="rc">
+        <svg viewBox="0 0 160 110" role="img" aria-label="Não encoste em ninguém com a corrente">
+          <rect class="s-arena" x="4" y="4" width="152" height="102" rx="8"/>
+          <circle cx="58" cy="56" r="16" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 3"/>
+          <circle class="s-dps" cx="58" cy="56" r="5"/>
+          <circle class="s-dps" cx="98" cy="56" r="5"/>
+          <path d="M70 40 l20 20 M90 40 l-20 20" style="stroke:var(--orb-red);stroke-width:3"/>
+        </svg>
+        <b>Não encoste</b><span>Corrente em quem não tem = cai da plataforma</span>
+      </div>
+    </div>
+    <ul class="short">
+      <li>Os marcados ficam espalhados nos círculos vermelhos e depois <b>varrem as bombas</b> com a corrente.</li>
+      <li><b>Nunca encoste em ninguém.</b> Em quem não tem corrente, a pessoa é jogada para fora da plataforma. Duas correntes que se batem param e quebram.</li>
+      <li>Da 3ª vez em diante, uma das bombas é de <b>flash</b> (brilho branco fraco): vire de costas quando ela estourar.</li>
+    </ul>
+  </section>
+</div>
+</body></html>
